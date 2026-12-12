@@ -305,12 +305,12 @@ const CH=[
  {id:'taha',name:'طه',role:'مهندس كهرباء',col:'#ffd21a',sk:'الاستقبال الكهربائي',skd:'ينتقل بسرعة البرق إلى مكان سقوط الكرة ويستقبلها استقبالاً مثالياً.',ps:'أفضل صدّ (بلوك) في الملعب.',spd:1,jmp:1.06,pow:1,acc:1,blk:1.5,st:[3,4,3,3,5]},
  {id:'omar',name:'عمر',role:'مدير أعمال ومهندس',col:'#ff5a1f',sk:'الإرسال الصاروخ',skd:'إرسال ناري سريع جداً، ومن يستقبله تطير منه الكرة خارج الملعب. يُستخدم وقت إرساله.',ps:'ضربته الساحقة أقوى بكثير حين يُعدّ له زميله.',spd:1,jmp:1,pow:1.08,acc:1,blk:1,st:[3,3,5,3,3]},
  {id:'abushaker',name:'أبو شاكر',role:'طبيب أسنان',col:'#c04cff',sk:'الكلام الثقيل',skd:'يستفز الخصم فتصبح ضربته التالية بعد الإعداد ضعيفة جداً وقد تخرج من الملعب.',ps:'ضربته دقيقة جداً لكنها ليست قوية.',spd:.95,jmp:.96,pow:.82,acc:.15,blk:1,st:[3,3,2,5,3]},
- {id:'thaer',name:'ثائر',role:'مدير مطعم برغر',col:'#ffb800',sk:'موظف الطوارئ',skd:'يستدعي موظف برغر سريعاً يجيد الاستقبال، يبقى في الملعب 30 ثانية.',ps:'الأسرع في الملعب.',spd:1.28,jmp:1,pow:1,acc:1,blk:1,st:[5,3,3,3,3]},
+ {id:'thaer',name:'ثائر',role:'مدير مطعم برغر',col:'#ffb800',sk:'عزو موظف الطوارئ',skd:'يستدعي عزو، موظف البرغر السريع اللي يجيد الاستقبال، يبقى في الملعب 30 ثانية.',ps:'الأسرع في الملعب.',spd:1.28,jmp:1,pow:1,acc:1,blk:1,st:[5,3,3,3,3]},
  {id:'saffah',name:'السفاح',role:'طبيب أسنان',col:'#3aa0ff',sk:'كرسي العيادة',skd:'يجلس على كرسي طبيب الأسنان فيُعدّ الكرة إعداداً مثالياً يقوّي ضربة زميله.',ps:'يتحرك على كرسي: سريع لكن قفزه ضعيف.',spd:1.2,jmp:.8,pow:1,acc:1,blk:1,st:[4,1,3,3,3]},
- {id:'emp',name:'موظف البرغر',spd:1.15,jmp:.6,pow:.7,acc:1,blk:1}];
-const SHORT=['برق','صاروخ','كلام','موظف','كرسي'];
+ {id:'emp',name:'عزو',spd:1.15,jmp:.6,pow:.7,acc:1,blk:1}];
+const SHORT=['برق','صاروخ','كلام','عزو','كرسي'];
 const STATN=['السرعة','القفز','القوة','الدقة','الصدّ'];
-const LINES=['هاي ضربة ولا تدليك؟','روح اتعلّم أول!','أسناني أقوى من ضربتك!','ضربتك بدها تقويم!','يا عيني على الضعف!','ركّز… الكل يتفرج عليك!'];
+const LINES=['هاي ضربة ولا تدليك؟','روح اتعلّم أول!','أسناني أقوى من ضربتك!','ضربتك بدها تقويم!','يا عيني على الضعف!','ركّز… الكل يتفرج عليك!','يلا يا نوب العب','بربك يعني جايبيني ألعب مع اولاد!!','إبني عبد العظيم بيلعب احسن منكم','نوووووووب','هون هون يا أحول'];
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,rnd=Math.random,lerp=(a,b,t)=>a+(b-a)*t,dirOf=t=>t===0?1:-1,sideOf=x=>x<0?0:1;
 function segDist3(px,py,pz,ax,ay,az,bx,by,bz){const dx=bx-ax,dy=by-ay,dz=bz-az,l=dx*dx+dy*dy+dz*dz;let t=l?((px-ax)*dx+(py-ay)*dy+(pz-az)*dz)/l:0;t=clamp(t,0,1);return Math.hypot(px-ax-dx*t,py-ay-dy*t,pz-az-dz*t)}
 
@@ -479,7 +479,7 @@ function useSkill(s,p,i){if(p.sk<=0||p.emp)return;const c=CH[p.ch],d=dirOf(p.tea
   case'taha':if(s.phase==='play'&&p.perfect<=0){const pr=predict(b,1.1);if(sideOf(pr.x)===p.team&&Math.abs(pr.z)<HW+4){fx(s,'zap',p.x,1,p.z);p.x=p.team===0?clamp(pr.x-d*.35,-HL-4.5,-.32):clamp(pr.x-d*.35,.32,HL+4.5);p.z=clamp(pr.z,-HW-3.5,HW+3.5);p.y=0;p.vx=p.vy=p.vz=0;p.air=false;p.dive=0;p.perfect=3.5;fx(s,'zap',p.x,1,p.z);banner(s,'طه: استقبال كهربائي!',c.col);ok=true}}break;
   case'omar':if(s.phase==='serve'&&s.server===i&&!p.rocket){p.rocket=true;fx(s,'fire',p.x,1,p.z);banner(s,'عمر يجهّز الصاروخ…',c.col);ok=true}break;
   case'abushaker':{const o=1-p.team;if((s.phase==='play'||s.phase==='serve')&&s.debuff[o]<=0){s.debuff[o]=12;p.talk=3;p.line=Math.floor(rnd()*LINES.length);fx(s,'talk',p.x,2.5,p.z,i);ok=true}}break;
-  case'thaer':if(s.phase!=='over'&&!s.players.some(q=>q.emp&&q.team===p.team)){const e=mkP({name:CH[5].name,ch:5,team:p.team,bot:true,emp:true});e.x=p.team===0?clamp(p.x-d*1.2,-12,-.5):clamp(p.x-d*1.2,.5,12);e.z=clamp(p.z+(p.z>0?-1.5:1.5),-6,6);s.players.push(e);fx(s,'summon',e.x,.8,e.z);banner(s,'ثائر استدعى موظف البرغر!',c.col);ok=true}break;
+  case'thaer':if(s.phase!=='over'&&!s.players.some(q=>q.emp&&q.team===p.team)){const e=mkP({name:CH[5].name,ch:5,team:p.team,bot:true,emp:true});e.x=p.team===0?clamp(p.x-d*1.2,-12,-.5):clamp(p.x-d*1.2,.5,12);e.z=clamp(p.z+(p.z>0?-1.5:1.5),-6,6);s.players.push(e);fx(s,'summon',e.x,.8,e.z);banner(s,'ثائر استدعى عزو!',c.col);ok=true}break;
   case'saffah':if(s.phase!=='over'&&!p.cs){p.cs=true;p.chair=12;fx(s,'chair',p.x,1,p.z);banner(s,'السفاح فتح العيادة!',c.col);ok=true}break}
  if(ok)p.sk--}
 function canSkill(V,p,i){if(!p||p.sk<=0||p.emp)return false;const id=CH[p.ch].id;
@@ -671,7 +671,7 @@ function setCourt(k){k=clamp(k|0,0,2);if(ENV.court===k||!ENV.hemi)return;ENV.cou
  ENV.cloudM.color.set(C.cl);ENV.seaM.color.set(C.sea);ENV.stars.visible=!!C.n;ENV.poles.visible=!!C.n}
 /* ---------- characters ---------- */
 function labelTex(text,col,w){const c=document.createElement('canvas');c.width=w||256;c.height=64;const x=c.getContext('2d');x.font='800 34px Tajawal, sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=8;x.strokeStyle='rgba(20,10,30,.85)';x.strokeText(text,c.width/2,34);x.fillStyle=col;x.fillText(text,c.width/2,34);const t=new T3.CanvasTexture(c);t.colorSpace=T3.SRGBColorSpace;return t}
-function bubbleTex(text){const c=document.createElement('canvas');c.width=512;c.height=110;const x=c.getContext('2d');x.font='400 40px Lalezar, Tajawal, sans-serif';const w=Math.min(500,x.measureText(text).width+44);x.fillStyle='#fff';x.strokeStyle='#22140f';x.lineWidth=5;x.beginPath();if(x.roundRect)x.roundRect(256-w/2,6,w,72,24);else x.rect(256-w/2,6,w,72);x.fill();x.stroke();x.beginPath();x.moveTo(240,76);x.lineTo(256,104);x.lineTo(272,76);x.fill();x.textAlign='center';x.textBaseline='middle';x.fillStyle='#5a1a7a';x.fillText(text,256,44);const t=new T3.CanvasTexture(c);t.colorSpace=T3.SRGBColorSpace;return t}
+function bubbleTex(text){const c=document.createElement('canvas');c.width=512;c.height=110;const x=c.getContext('2d');let fs=40;x.font='400 40px Lalezar, Tajawal, sans-serif';while(fs>22&&x.measureText(text).width>452){fs-=2;x.font='400 '+fs+'px Lalezar, Tajawal, sans-serif'}const w=Math.min(500,x.measureText(text).width+44);x.fillStyle='#fff';x.strokeStyle='#22140f';x.lineWidth=5;x.beginPath();if(x.roundRect)x.roundRect(256-w/2,6,w,72,24);else x.rect(256-w/2,6,w,72);x.fill();x.stroke();x.beginPath();x.moveTo(240,76);x.lineTo(256,104);x.lineTo(272,76);x.fill();x.textAlign='center';x.textBaseline='middle';x.fillStyle='#5a1a7a';x.fillText(text,256,44);const t=new T3.CanvasTexture(c);t.colorSpace=T3.SRGBColorSpace;return t}
 function makeChar(ci,withLabel,name,team,isMe,sh){const C=CH[ci],root=new T3.Group(),body=new T3.Group();root.add(body);
  let L=LK[C.id];if(sh>=0&&SHC[sh]&&C.id!=='emp')L=Object.assign({},L,C.id==='omar'?{pants:SHC[sh]}:{top:SHC[sh]});
  const id=C.id,sit=id==='saffah',big=id==='omar';const parts={root,body,legs:[],arms:[]};
@@ -867,14 +867,14 @@ function animChar(m,p,t,b,dt){dt=dt||1/60;const r=m.root,A=m.an||(m.an={ph:0,lea
  if(m.chair)m.chair.visible=p.chair>0;
  if(m.shadow){m.shadow.position.y=-p.y+.015;const k=1/(1+p.y*.6);m.shadow.scale.setScalar(k)}
  if(m.arrow)m.arrow.position.y=m.label.position.y+.38+Math.sin(t*4)*.05;
- if(p.talk>0){if(!m.bubble||m.bline!==p.line){if(m.bubble)r.remove(m.bubble);m.bubble=new T3.Sprite(new T3.SpriteMaterial({map:bubbleTex(LINES[p.line]||''),depthTest:false,transparent:true}));m.bubble.scale.set(3.2,.7,1);m.bubble.renderOrder=11;m.bubble.position.y=m.label.position.y+.65;r.add(m.bubble);m.bline=p.line}m.bubble.visible=true}else if(m.bubble)m.bubble.visible=false;
+ if(p.talk>0){if(!m.bubble||m.bline!==p.line){if(m.bubble)r.remove(m.bubble);m.bubble=new T3.Sprite(new T3.SpriteMaterial({map:bubbleTex(LINES[p.line]||''),depthTest:false,transparent:true}));m.bubble.scale.set(3.2,.7,1);m.bubble.renderOrder=11;m.bubble.visible=false;m.bubble.position.y=m.label.position.y+.65;r.add(m.bubble);m.bline=p.line}if(!m.bubble.visible&&mode!=='menu'&&mode!=='lobby'&&!RP.on)say(LINES[p.line],1);m.bubble.visible=true}else if(m.bubble)m.bubble.visible=false;
  const ek=emOf(p);
  if(ek>=0&&m.label){if(!m.emo){m.emo=new T3.Sprite(new T3.SpriteMaterial({depthTest:false,transparent:true}));m.emo.renderOrder=12;r.add(m.emo)}
   if(m.emK!==ek){m.emK=ek;m.emo.material.map=emoTex(ek);m.emo.material.needsUpdate=true;m.emA=0}
   m.emA=Math.min(1,(m.emA||0)+dt*4);const k=m.emA,s=1.5*(k<.6?k/.6*1.25:1.25-(k-.6)/.4*.25);m.emo.scale.set(s,s,1);
   m.emo.position.set(0,m.label.position.y+(m.bubble&&m.bubble.visible?1.3:.75)+Math.sin(t*3)*.05,0);m.emo.visible=true}
  else if(m.emo){m.emo.visible=false;m.emK=-1}
- if(p.emp&&m.label){const sec=Math.ceil(p.life);if(m.lsec!==sec){m.lsec=sec;m.label.material.map.dispose();m.label.material.map=labelTex('موظف '+sec,'#ffd9a0');m.label.material.needsUpdate=true}}}
+ if(p.emp&&m.label){const sec=Math.ceil(p.life);if(m.lsec!==sec){m.lsec=sec;m.label.material.map.dispose();m.label.material.map=labelTex('عزو '+sec,'#ffd9a0');m.label.material.needsUpdate=true}}}
 function render(V,dt,demo){T+=dt;procFx(V,demo);const LV=V;if(!demo){if(RP.on)V=rpView(LV,dt);else rpRec(LV);crowdTick()}const rp=RP.on&&!demo;syncModels(V,demo);const b=V.ball;
  V.players.forEach((p,k)=>{const m=models[k];if(m)animChar(m,p,T+k*.7,b,dt);
   if(p.perfect>0&&rnd()<.3)burst(p.x+(rnd()-.5)*.6,.5+rnd()*1.5,p.z+(rnd()-.5)*.6,1,['#ffe14a','#7fd3ff'],1.5,.25,.12,0);
@@ -1249,7 +1249,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  }catch(err){console.error(err)}}
 if(T3){initGL();resize();makePortraits();pvInit();$('#ttChars').innerHTML=PORTS.map((s,i)=>`<img alt="" src="${s}" style="animation-delay:${.5+i*.12}s,${i*.3}s">`).join('');buildChars($('#chars'),false,()=>showInfo());showInfo();buildChars($('#lchars'),true,()=>{markChars();if(mode==='lobby')pushPres()});$('#load').classList.add('hide');requestAnimationFrame(loop)}
 buildShirts();rejoinUpd();if(!inArtifact)Dir.start();setInterval(()=>{if(mode==='menu')roomsUpd()},2000);
-window.__sv={L,ser,applyState,makeChar,tick,overUI,render,RP,TUT,Dir,tutTick,feedInputs,frame,get sim(){return sim},get demo(){return demo},get mode(){return mode},get cview(){return cview},get scene(){return scene},get camera(){return camera}};
+window.__sv={LINES,CH,SHORT,bubbleTex,useSkill,L,ser,applyState,makeChar,tick,overUI,render,RP,TUT,Dir,tutTick,feedInputs,frame,get sim(){return sim},get demo(){return demo},get mode(){return mode},get cview(){return cview},get scene(){return scene},get camera(){return camera}};
 }
 </script>
 </body>
