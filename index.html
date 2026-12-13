@@ -279,7 +279,7 @@ input:focus{outline:none;border-color:var(--y)}
       </div>
       <div class="box">
         <h3>طريقة اللعب</h3>
-        <p class="note" style="margin:0">العصا على اليسار للحركة. التصويب تلقائي: الدائرة الصفراء تبيّن وين بتروح الكرة، وتقدر توجّهها بالعصا. زر <b>«إعداد»</b> يرفع الكرة لزميلك (أو لنفسك)، وزر <b>«ضرب»</b> يرسلها لملعب الخصم، واضغطه والكرة عالية قربك فيقفز ويضرب ساحقة. اضغط لحظة وصول الكرة: كل ما كان توقيتك أدق كانت الضربة أدق. العلامة الزرقاء على الأرض = مكان سقوط الكرة. شدّ العصا للخلف وأنت تضرب = لمسة خفيفة قرب الشبكة.</p>
+        <p class="note" style="margin:0">العصا على اليسار للحركة. التصويب تلقائي: الدائرة الصفراء تبيّن وين بتروح الكرة، وتقدر توجّهها بالعصا. زر <b>«إعداد»</b> يرفع الكرة لزميلك (أو لنفسك)، وزر <b>«ضرب»</b> يرسلها لملعب الخصم، واضغطه والكرة عالية قربك فيقفز ويضرب ساحقة. اضغط لحظة وصول الكرة: كل ما كان توقيتك أدق كانت الضربة أدق. العلامة الزرقاء على الأرض = مكان سقوط الكرة. شدّ العصا للخلف وأنت تضرب = لمسة خفيفة قرب الشبكة. <b>الساحقة بالركضة:</b> إذا زميلك أعدّ لك وجيت راكض من بعيد وضربتها، صدّها بالبلوك صعب، وحتى لو انصدّت تنزل الكرة غالباً بملعب الخصم.</p>
       </div>
       <button class="btn ghost" id="bRec">🏅 سجل الشلّة والإنجازات</button>
       <button class="btn ghost hide" id="bInstall">📲 ثبّت اللعبة على جوالك</button>
@@ -401,6 +401,8 @@ function movePlayer(s,p,i,dt){
  else{
   let mx=inp.mx||0,mz=inp.mz||0;const m=Math.hypot(mx,mz);if(m>1){mx/=m;mz/=m}
   const ac=(p.air?12:m>.05?30:48)*dt;p.vx+=clamp(mx*spd-p.vx,-ac*spd/5,ac*spd/5);p.vz+=clamp(mz*spd-p.vz,-ac*spd/5,ac*spd/5);
+  // running approach: metres run at near full speed; frozen while in the air so the spike knows the run-up
+  if(!p.air){const gs=Math.hypot(p.vx,p.vz);p.runD=gs>spd*.78?(p.runD||0)+gs*dt:Math.max(0,(p.runD||0)-dt*8)}
   if(inp.jump&&!p.air){p.vy=7.2*c.jmp;p.air=true}
   if(inp.dive&&!p.air&&!p.emp){let dx=mx,dz=mz;if(Math.hypot(dx,dz)<.2){dx=Math.cos(p.fa);dz=Math.sin(p.fa)}const l=Math.hypot(dx,dz)||1;p.vx=dx/l*spd*1.9;p.vz=dz/l*spd*1.9;p.fa=Math.atan2(dz,dx);p.dive=.62;p.swing=0;p.bestD=99;fx(s,'dust',p.x,0,p.z)}
   if(inp.swk&&p.swing<=0&&p.cd<=0&&p.dive<=0){p.swk=inp.swk;p.swing=.4;p.bestD=99;const b0=s.ball;if(!p.bot&&!p.air&&inp.swk==='hit'&&s.phase==='play'&&b0.y>2.5&&Math.hypot(b0.x-p.x,b0.z-p.z)<2&&sideOf(b0.x)===p.team){p.vy=7.2*c.jmp;p.air=true;p.swing=.55}}
@@ -466,14 +468,14 @@ function contacts(s,dt){const b=s.ball;
  const order=s.players.map((p,i)=>i).sort((a,c)=>{const A=s.players[a],C=s.players[c];return Math.hypot(A.x-b.x,A.z-b.z)-Math.hypot(C.x-b.x,C.z-b.z)});
  for(const i of order){const p=s.players[i];const c=CH[p.ch],d=dirOf(p.team);
   if(p.air&&!p.emp&&s.lastTeam===1-p.team&&s.touches>=1&&Math.abs(p.x)<1.4&&b.y>NETH-.3&&p.cd<=0){
-   const r=(c.blk>1?.78:.5)+BR;if(segDist3(b.x,b.y,b.z,p.x,p.y+1.6,p.z,p.x+d*.15,p.y+2.75,p.z)<r){doBlock(s,p,i);return}}
+   const r=((c.blk>1?.78:.5)+BR)*(b.ap>=0&&b.ap!==p.team?.55:1);if(segDist3(b.x,b.y,b.z,p.x,p.y+1.6,p.z,p.x+d*.15,p.y+2.75,p.z)<r){doBlock(s,p,i);return}}
   if(p.cd>0&&p.swing<=0)continue;
   const S=handSeg(p),reach=S[6]+BR,dd=segDist3(b.x,b.y,b.z,S[0],S[1],S[2],S[3],S[4],S[5]);
   if(p.swing>0||p.dive>0){
    if(dd<reach){if(dd<=p.bestD){p.bestD=dd;if((p.swing>0&&p.swing<=dt*1.5)||(p.dive>0&&p.dive<=dt*1.5)){hit(s,p,i,1-Math.pow(dd/reach,1.5));return}}else{hit(s,p,i,1-Math.pow(p.bestD/reach,1.5));return}}
    else if(p.bestD<reach){hit(s,p,i,1-Math.pow(p.bestD/reach,1.5));return}}
   else if(p.cd<=0){const bd=segDist3(b.x,b.y,b.z,p.x,p.y+.2,p.z,p.x,p.y+1.85,p.z);if(bd<.3+BR){body(s,p,i);return}}}}
-function touchCount(s,p,i){if(s.serveLive&&s.lastTeam===p.team){s.serveLive=false;fx(s,'hit',s.ball.x,s.ball.y,s.ball.z,i);point(s,1-p.team,'إرسال خاطئ!');return false}s.serveLive=false;if(s.lastTeam!==p.team)s.touches=1;else s.touches++;s.lastTeam=p.team;s.lastP=i;p.cd=.35;p.hitT=.25;p.swing=0;p.bestD=99;s.ball.outside=false;
+function touchCount(s,p,i){if(s.serveLive&&s.lastTeam===p.team){s.serveLive=false;fx(s,'hit',s.ball.x,s.ball.y,s.ball.z,i);point(s,1-p.team,'إرسال خاطئ!');return false}s.serveLive=false;if(s.lastTeam!==p.team)s.touches=1;else s.touches++;s.lastTeam=p.team;s.lastP=i;p.cd=.35;p.hitT=.25;p.swing=0;p.bestD=99;s.ball.outside=false;s.ball.ap=-1;
  if(s.touches>3){fx(s,'hit',s.ball.x,s.ball.y,s.ball.z,i);point(s,1-p.team,'أربع لمسات!');return false}return true}
 function rocketCheck(s,p,i){const b=s.ball;if(!(b.rocket&&b.rt!==p.team))return false;b.rocket=false;b.gm=1;
  if(p.perfect>0){banner(s,'طه أوقف الصاروخ!',CH[0].col);return false}
@@ -501,12 +503,19 @@ function attack(s,p,i,q,setByMate,tx,tz){const b=s.ball,c=CH[p.ch],d=dirOf(p.tea
  if(blk&&Math.abs(tx)<2.6&&Math.abs(tz)<HW+.5){s.lastKind='tip';s.hlT=s.time;s.hlQ=.5;tx=d*(HL-1.7);tz=clamp(b.z+(b.z>=blk.z?1:-1)*2.6,-HW+.8,HW-.8);[tx,tz]=jitter(tx,tz,(1-q)*1.3*c.acc);const v=lob(b,tx,tz,BR,NETH+2.3,true,1);b.vx=v[0];b.vy=v[1];b.vz=v[2];fx(s,'feint',b.x,b.y,b.z,i);banner(s,'ضربة خادعة فوق البلوك!',c.col);return}
  if(Math.abs(tx)<2.6&&Math.abs(tz)<HW+.5){s.lastKind='tip';[tx,tz]=jitter(tx,tz,(1-q)*1.2*c.acc);const v=lob(b,tx,tz,BR,NETH+.9,true,1);b.vx=v[0];b.vy=v[1];b.vz=v[2];fx(s,'tip',b.x,b.y,b.z,i);return}
  p.st[1]++;s.hlT=s.time;s.hlQ=q;
- let S=19*c.pow*(.8+.2*q)*(om?1.4:1)*(boost?1.25:1),e=boost?0:(1-q)*1.4*c.acc+botErr(s,p);
+ const ap=setByMate&&(p.runD||0)>=2.5;b.ap=ap?p.team:-1;if(ap)s.hlQ=Math.max(q,.8);
+ let S=19*c.pow*(.8+.2*q)*(om?1.4:1)*(boost?1.25:1)*(ap?1.12:1),e=boost?0:(1-q)*1.4*c.acc+botErr(s,p);
  if(s.debuff[p.team]>0){s.debuff[p.team]=0;S*=.45;e=3.5;fx(s,'weak',b.x,b.y,b.z,i);banner(s,'الكلام أثّر فيه!',CH[2].col)}
  [tx,tz]=jitter(tx,tz,e);const v=drive(b,tx,tz,S);b.vx=v[0];b.vy=v[1];b.vz=v[2];
- fx(s,boost||om?'megaspike':'spike',b.x,b.y,b.z,i);if(om)banner(s,'ضربة عمر الجبارة!',c.col)}
+ fx(s,boost||om||ap?'megaspike':'spike',b.x,b.y,b.z,i);if(om)banner(s,ap?'ضربة عمر الجبارة بالركضة!':'ضربة عمر الجبارة!',c.col);else if(ap)banner(s,'ساحقة بالركضة! 🏃💥',c.col)}
 function doBlock(s,p,i){const b=s.ball,c=CH[p.ch],d=dirOf(p.team),sp=Math.hypot(b.vx,b.vy,b.vz),st=c.blk;
+ const ap=b.ap>=0&&b.ap!==p.team;b.ap=-1;
  s.lastTeam=p.team;s.lastP=i;s.touches=0;p.cd=.35;p.hitT=.2;b.outside=false;p.st[2]++;s.hlT=s.time;s.lastKind='block';
+ // a running-approach spike is too heavy: the block only deflects it, into the blocker's own court (90%) or out (10%)
+ if(ap){if(Math.abs(b.x)<.5)b.x=-d*(BR+.1);b.gm=1;b.boost=-1;b.rocket=false;let tx,tz,v;
+  if(rnd()<.1){tx=-d*(HL+1.8+rnd()*1.8);tz=(b.z>=0?1:-1)*(HW+.8+rnd()*1.8);v=lob(b,tx,tz,BR,Math.max(b.y,NETH)+1.2,false,1);banner(s,'البلوك طيّرها برّا الملعب!',c.col)}
+  else{tx=-d*(1.6+rnd()*(HL*.55));tz=clamp(b.z+(rnd()-.5)*3,-HW+.8,HW-.8);v=lob(b,tx,tz,BR,Math.max(b.y,NETH)+.7,false,1);banner(s,'صدّها… بس الكرة نزلت بملعبه!',c.col)}
+  b.vx=v[0];b.vy=v[1];b.vz=v[2];fx(s,'block',b.x,b.y,b.z,i);return}
  if(Math.abs(b.x)<.5)b.x=d*(BR+.1);b.vx=d*(2.5+sp*.22*st);b.vy=-(1+Math.abs(b.vy)*.25)*st;b.vz=b.vz*.3+(rnd()-.5)*2;b.gm=1;b.boost=-1;b.rocket=false;
  fx(s,'block',b.x,b.y,b.z,i);banner(s,c.id==='taha'?'بلوك كهربائي!':'بلوك!',c.col)}
 function useSkill(s,p,i){if(p.sk<=0||p.emp)return;const c=CH[p.ch],d=dirOf(p.team),b=s.ball;let ok=false;
@@ -736,7 +745,7 @@ function makeChar(ci,withLabel,name,team,isMe,sh,lv){lv=lv|0;const C=CH[ci],root
   for(let k=0;k<5;k++){const a=k/5*Math.PI*2;part(body,GEO.box,'#33363c',Math.cos(a)*.15,.07,Math.sin(a)*.15,{s:[.3,.04,.05],r:[0,-a,0],ol:false});part(body,GEO.sphL,'#111',Math.cos(a)*.29,.05,Math.sin(a)*.29,{s:[.05,.05,.05],ol:false})}
   for(const s of[-1,1]){part(body,GEO.cap,L.pants,.17,.58,s*.12,{s:[.17,.28,.17],r:[0,0,Math.PI/2]});part(body,GEO.cap,L.pants,.36,.34,s*.12,{s:[.15,.3,.15]});part(body,GEO.sph,L.shoe,.42,.11,s*.12,{s:[.15,.07,.09]})}}
  else for(const s of[-1,1]){const hip=new T3.Group();hip.position.set(0,.62,s*.12);body.add(hip);
-  part(hip,GEO.cap,big?L.skin:L.pants,0,-.28,0,{s:[big?.2:.17,.36,big?.2:.17]});part(hip,GEO.sph,L.shoe,.05,-.58,0,{s:[.15,.075,.1]});parts.legs.push(hip)}
+  part(hip,GEO.cap,L.pants,0,-.28,0,{s:[big?.2:.17,.36,big?.2:.17]});part(hip,GEO.sph,L.shoe,.05,-.58,0,{s:[.15,.075,.1]});parts.legs.push(hip)}
  // torso
  const tw=big?1.3:id==='abushaker'?1.1:1;
  part(body,GEO.cap,L.top,0,.98,0,{s:[.42*tw,.38,.48*tw]});
