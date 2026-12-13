@@ -279,7 +279,7 @@ input:focus{outline:none;border-color:var(--y)}
       </div>
       <div class="box">
         <h3>طريقة اللعب</h3>
-        <p class="note" style="margin:0">العصا على اليسار للحركة. التصويب تلقائي: الدائرة الصفراء تبيّن وين بتروح الكرة، وتقدر توجّهها بالعصا. زر <b>«إعداد»</b> يرفع الكرة لزميلك (أو لنفسك)، وزر <b>«ضرب»</b> يرسلها لملعب الخصم، واضغطه والكرة عالية قربك فيقفز ويضرب ساحقة. اضغط لحظة وصول الكرة: كل ما كان توقيتك أدق كانت الضربة أدق. العلامة الزرقاء على الأرض = مكان سقوط الكرة. شدّ العصا للخلف وأنت تضرب = لمسة خفيفة قرب الشبكة. <b>الساحقة بالركضة:</b> إذا زميلك أعدّ لك وجيت راكض من بعيد وضربتها، صدّها بالبلوك صعب، وحتى لو انصدّت تنزل الكرة غالباً بملعب الخصم.</p>
+        <p class="note" style="margin:0">العصا على اليسار للحركة. التصويب تلقائي: الدائرة الصفراء تبيّن وين بتروح الكرة، وتقدر توجّهها بالعصا. زر <b>«إعداد»</b> يرفع الكرة لزميلك (أو لنفسك)، وزر <b>«ضرب»</b> يرسلها لملعب الخصم، وإذا ضربت بدون قفز تطلع ضربة خفيفة عالية فوق البلوك توجّهها بالعصا. الساحقة لازم تقفز وتضرب وأنت في الهوا. اضغط لحظة وصول الكرة: كل ما كان توقيتك أدق كانت الضربة أدق. العلامة الزرقاء على الأرض = مكان سقوط الكرة. شدّ العصا للخلف وأنت تضرب = لمسة خفيفة قرب الشبكة. <b>الساحقة بالركضة:</b> إذا زميلك أعدّ لك وجيت راكض من بعيد وضربتها، صدّها بالبلوك صعب، وحتى لو انصدّت تنزل الكرة غالباً بملعب الخصم.</p>
       </div>
       <button class="btn ghost" id="bRec">🏅 سجل الشلّة والإنجازات</button>
       <button class="btn ghost hide" id="bInstall">📲 ثبّت اللعبة على جوالك</button>
@@ -363,7 +363,7 @@ function setupServe(s,t){
  for(const p of s.players){const h=homePos(s,p);p.x=h[0];p.z=h[1];p.y=0;p.vx=p.vy=p.vz=0;p.air=false;p.dive=0;p.swing=0;p.rocket=false;p.fa=p.team===0?0:Math.PI}
  const tp=teamOf(s,t),sv=tp[s.serveIdx[t]%tp.length],d=dirOf(t);s.server=s.players.indexOf(sv);sv.x=-d*(HL+.9);sv.z=(rnd()-.5)*3;
  const ot=tp.filter(p=>p!==sv);ot.forEach((p,k)=>{if(ot.length===1){p.x=-d*2.2;p.z=-sv.z*.5}else if(k===0){p.x=-d*2.4;p.z=-sv.z*.3}else{p.x=-d*6.2;p.z=sv.z>0?-2.6:2.6}});
- const b=s.ball;b.vx=b.vy=b.vz=0;b.rocket=false;b.gm=1;b.boost=-1;b.outside=false;b.x=sv.x+d*.35;b.y=1.9;b.z=sv.z;
+ const b=s.ball;b.vx=b.vy=b.vz=0;b.rocket=false;b.gm=1;b.soft=false;b.boost=-1;b.outside=false;b.x=sv.x+d*.35;b.y=1.9;b.z=sv.z;
  // golden ball: once a match, this point counts double
  if(!s.goldUsed&&(s.score[0]+s.score[1]>=s.goldAt||Math.max(s.score[0],s.score[1])>=(s.cfg.target||11)-1)){s.gold=true;s.goldUsed=true;banner(s,'🟡 الكرة الذهبية! هالنقطة بنقطتين','#ffd23f',1);fx(s,'gold',b.x,b.y,b.z)}
 }
@@ -411,7 +411,7 @@ function movePlayer(s,p,i,dt){
   if(!p.air){const gs=Math.hypot(p.vx,p.vz);p.runD=gs>spd*.78?(p.runD||0)+gs*dt:Math.max(0,(p.runD||0)-dt*8)}
   if(inp.jump&&!p.air){p.vy=7.2*c.jmp;p.air=true}
   if(inp.dive&&!p.air&&!p.emp){let dx=mx,dz=mz;if(Math.hypot(dx,dz)<.2){dx=Math.cos(p.fa);dz=Math.sin(p.fa)}const l=Math.hypot(dx,dz)||1;p.vx=dx/l*spd*1.9;p.vz=dz/l*spd*1.9;p.fa=Math.atan2(dz,dx);p.dive=.62;p.swing=0;p.bestD=99;fx(s,'dust',p.x,0,p.z)}
-  if(inp.swk&&p.swing<=0&&p.cd<=0&&p.dive<=0){p.swk=inp.swk;p.swing=.4;p.bestD=99;const b0=s.ball;if(!p.bot&&!p.air&&inp.swk==='hit'&&s.phase==='play'&&b0.y>2.5&&Math.hypot(b0.x-p.x,b0.z-p.z)<2&&sideOf(b0.x)===p.team){p.vy=7.2*c.jmp;p.air=true;p.swing=.55}}
+  if(inp.swk&&p.swing<=0&&p.cd<=0&&p.dive<=0){p.swk=inp.swk;p.swing=.4;p.bestD=99}
   const sp=Math.hypot(p.vx,p.vz),b=s.ball;
   if(p.swing>0||p.hold)faceTo(p,Math.atan2(p.tz-p.z,p.tx-p.x),dt,12);else if(sp>1)faceTo(p,Math.atan2(p.vz,p.vx),dt,12);else faceTo(p,Math.atan2(b.z-p.z,b.x-p.x),dt,5)}
  if(p.air){p.vy-=PG*dt;p.y+=p.vy*dt;if(p.y<=0){p.y=0;p.vy=0;p.air=false}}
@@ -483,7 +483,7 @@ function holoCheck(s){const b=s.ball;for(let T=0;T<2;T++){const h=s.holo[T];if(!
 function contacts(s,dt){const b=s.ball;if(holoCheck(s))return;
  const order=s.players.map((p,i)=>i).sort((a,c)=>{const A=s.players[a],C=s.players[c];return Math.hypot(A.x-b.x,A.z-b.z)-Math.hypot(C.x-b.x,C.z-b.z)});
  for(const i of order){const p=s.players[i];const c=CH[p.ch],d=dirOf(p.team);
-  if(p.air&&!p.emp&&s.lastTeam===1-p.team&&s.touches>=1&&Math.abs(p.x)<1.4&&b.y>NETH-.3&&p.cd<=0){
+  if(p.air&&!p.emp&&!b.soft&&s.lastTeam===1-p.team&&s.touches>=1&&Math.abs(p.x)<1.4&&b.y>NETH-.3&&p.cd<=0){
    const r=((c.blk>1?.78:.5)+BR)*(b.ap>=0&&b.ap!==p.team?.55:1);if(segDist3(b.x,b.y,b.z,p.x,p.y+1.6,p.z,p.x+d*.15,p.y+2.75,p.z)<r){doBlock(s,p,i);return}}
   if(p.cd>0&&p.swing<=0)continue;
   const S=handSeg(p),reach=S[6]+BR,dd=segDist3(b.x,b.y,b.z,S[0],S[1],S[2],S[3],S[4],S[5]);
@@ -502,13 +502,13 @@ function hit(s,p,i,q){const b=s.ball,c=CH[p.ch],d=dirOf(p.team),inSpd=Math.hypot
  const prevTeam=s.lastTeam,prevP=s.lastP;let kind=p.swk==='hit'?'hit':'pass';if(kind==='hit'&&!p.air&&!p.bot&&s.lastTeam!==p.team&&inSpd>14&&teamOf(s,p.team).length>1&&Math.hypot(p.inp.mx||0,p.inp.mz||0)<.35)kind='pass';const tg=aimFor(s,p,i,kind);if(!touchCount(s,p,i))return;if(rocketCheck(s,p,i))return;b.gm=1;
  if(p.cs){p.cs=false;p.chair=1;const mate=teamOf(s,p.team).find(q2=>q2!==p);const az=mate?clamp(mate.z,-3,3):clamp(p.z,-3,3);const v=lob(b,-d*1.2,az,2.8,Math.max(b.y,2.8)+2.2,false,1);b.vx=v[0];b.vy=v[1];b.vz=v[2];b.boost=p.team;fx(s,'chairset',b.x,b.y,b.z,i);banner(s,'إعداد العيادة المثالي!',c.col);return}
  const perfect=p.perfect>0||p.emp;if(p.perfect>0)p.perfect=0;
- let tx=tg[0],tz=tg[1];const over=sideOf(tx)!==p.team;
+ let tx=tg[0],tz=tg[1];const over=sideOf(tx)!==p.team;b.soft=kind==='hit'&&!p.air&&over;
  if(p.air&&over&&b.y>NETH-.05&&kind==='hit'){attack(s,p,i,q,prevTeam===p.team&&prevP!==i&&prevP>=0,tx,tz);return}
  // pass / set / free ball
  s.lastKind='pass';s.tutLast=kind;if(s.touches===1&&q>.6)p.st[3]++;
  let e=perfect?0:(1-q)*1.1+Math.max(0,(inSpd-13)*.08)+botErr(s,p);if(!over&&b.y>1.75&&!p.air)e*=.55;
  let ty,apex,clear=over,gm=1;
- if(over){ty=BR;apex=kind==='hit'?Math.max(NETH+.9,b.y+.4):Math.max(NETH+1.6,b.y+1);if(s.debuff[p.team]>0){s.debuff[p.team]=0;clear=false;if(rnd()<.5){tx=d*.3;apex=NETH+.2}else{tx=d*(9.6+rnd()*2)}e=0;fx(s,'weak',b.x,b.y,b.z,i);banner(s,'الكلام أثّر فيه!',CH[2].col)}}
+ if(over){ty=BR;apex=kind==='hit'?(p.air?Math.max(NETH+.9,b.y+.4):Math.max(NETH+2.6,b.y+1)):Math.max(NETH+1.6,b.y+1);if(s.debuff[p.team]>0){s.debuff[p.team]=0;clear=false;if(rnd()<.5){tx=d*.3;apex=NETH+.2}else{tx=d*(9.6+rnd()*2)}e=0;fx(s,'weak',b.x,b.y,b.z,i);banner(s,'الكلام أثّر فيه!',CH[2].col)}}
  else{const dist=Math.hypot(tx-b.x,tz-b.z);ty=s.touches===1?1.9:2.7;apex=Math.max(b.y,ty)+2+dist*.12}
  [tx,tz]=jitter(tx,tz,e*(over?c.acc:1));
  const v=lob(b,tx,tz,ty,apex,clear,gm);b.vx=v[0];b.vy=v[1];b.vz=v[2];fx(s,perfect?'perfect':q>.8?'good':'hit',b.x,b.y,b.z,i)}
@@ -1428,7 +1428,7 @@ const TSTEPS=[
  {t:'١. الحركة',p:'حرّك لاعبك بالعصا (أو WASD) إلى الدائرة الخضراء'},
  {t:'٢. الإعداد',p:'بنرمي لك كرة. روح للعلامة الزرقاء واضغط «إعداد» لما توصلك'},
  {t:'٣. الضرب',p:'اضغط «ضرب» لما توصلك الكرة عشان ترسلها لملعب الخصم'},
- {t:'٤. الساحقة',p:'الكرة بتجي عالية قرب الشبكة: وقف تحتها واضغط «ضرب» فتقفز وتسحق'},
+ {t:'٤. الساحقة',p:'الكرة بتجي عالية قرب الشبكة: وقف تحتها، اقفز واضغط «ضرب» وأنت في الهوا عشان تسحق'},
  {t:'٥. الإرسال',p:'وقّف المؤشر على اللون الأخضر واضغط «ضرب»'},
  {t:'٦. المهارة',p:'زر المهارة (أو E) يشغّل قدرة شخصيتك الخاصة، 3 مرات بكل مباراة. استخدمه وقت اللعب في اللحظة المناسبة!'}];
 function startTut(){savePrefs();const ro=[{name:myName(),ch:myCh,team:0,owner:'me',sh:myShirt}];myId='me';sim=newSim({mode:1,target:99,diff:1,court:courtSel,tut:1},ro);sim.tut=true;TUT.on=true;startGame('offline');$('#hud').classList.add('hide');$('#emo').classList.add('hide');tutGo(0)}
@@ -1454,7 +1454,7 @@ function tutTick(dt){const s=sim,me=s.players[0],k=TUT.step;TUT.t+=dt;
  if(TUT.st==='fly'&&s.phase==='play'&&(k===1&&s.tutLast==='pass'||k===3&&s.tutLast==='spike')){tutOk();return}
  if(TUT.st==='fly'&&s.phase==='tut'){const L2=s.tutLast;
   const ok=k===1?L2==='pass':k===2?(L2==='hit'||L2==='spike')&&s.tutEv==='over':L2==='spike';
-  if(ok)tutOk();else{tutFail(k===1?'اضغط «إعداد» لما تكون الكرة قريبة منك':k===2?'اضغط «ضرب» لما توصلك الكرة':'وقف تحت الكرة قرب الشبكة واضغط «ضرب» وهي عالية');TUT.st='toss';TUT.t=-1}}}
+  if(ok)tutOk();else{tutFail(k===1?'اضغط «إعداد» لما تكون الكرة قريبة منك':k===2?'اضغط «ضرب» لما توصلك الكرة':'وقف تحت الكرة قرب الشبكة، اقفز واضغط «ضرب» وأنت في الهوا');TUT.st='toss';TUT.t=-1}}}
 $('#bTut').onclick=()=>{au();startTut()};
 function startGame(m){maxDef=0;QUAL.done=false;QUAL.t=0;QUAL.acc=0;QUAL.n=0;musStop();crowdAmb(true);COM.rally=0;RP.on=false;RP.buf=[];RP.pend=[];mode=m;lastFx=0;fxInit=m==='client';bnSeen=-1;hudSig='';modelSig='';L.aimReset=true;showScreen(null);acc=0;checkRot()}
 function backToMenu(msg){try{net.close()}catch(e){}crowdAmb(false);TUT.on=false;RP.on=false;if(tutMk)tutMk.visible=false;try{speechSynthesis.cancel()}catch(e){}musStart();mode='menu';setTimeout(()=>{menuPres();roomsSig='';roomsUpd()},50);sim=null;cview=null;isHost=false;dirPub();rejoinUpd();modelSig='';showScreen('#menu');try{showInfo()}catch(e){}$('#over').classList.add('hide');$('#rot').classList.add('hide');if(msg)toast(msg)}
