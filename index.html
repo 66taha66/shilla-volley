@@ -279,7 +279,7 @@ input:focus{outline:none;border-color:var(--y)}
       </div>
       <div class="box">
         <h3>طريقة اللعب</h3>
-        <p class="note" style="margin:0">العصا على اليسار للحركة. التصويب تلقائي: الدائرة الصفراء تبيّن وين بتروح الكرة، وتقدر توجّهها بالعصا. زر <b>«إعداد»</b> يرفع الكرة لزميلك (أو لنفسك)، وزر <b>«ضرب»</b> يرسلها لملعب الخصم، وإذا ضربت بدون قفز تطلع ضربة خفيفة عالية فوق البلوك توجّهها بالعصا. الساحقة لازم تقفز وتضرب وأنت في الهوا. اضغط لحظة وصول الكرة: كل ما كان توقيتك أدق كانت الضربة أدق. العلامة الزرقاء على الأرض = مكان سقوط الكرة. شدّ العصا للخلف وأنت تضرب = لمسة خفيفة قرب الشبكة. <b>الساحقة بالركضة:</b> إذا زميلك أعدّ لك وجيت راكض من بعيد وضربتها، صدّها بالبلوك صعب، وحتى لو انصدّت تنزل الكرة غالباً بملعب الخصم.</p>
+        <p class="note" style="margin:0">العصا على اليسار للحركة. التصويب تلقائي: الدائرة الصفراء تبيّن وين بتروح الكرة، وتقدر توجّهها بالعصا. زر <b>«إعداد»</b> يرفع الكرة لزميلك (أو لنفسك)، ولما تعدّ الكرة لزميلك تختار أنت الجهة: حرّك العصا لجهة طرف الشبكة اللي تبيه (يمين الشبكة أو يسارها)، أو اتركها (أو اسحبها لورا) للإعداد في نص الملعب من ورا لزميلك يضرب من هناك. وزر <b>«ضرب»</b> يرسلها لملعب الخصم، وإذا ضربت بدون قفز تطلع ضربة خفيفة عالية فوق البلوك توجّهها بالعصا. الساحقة لازم تقفز وتضرب وأنت في الهوا: اضغط «ضرب» مطوّل وأنت في الهوا وفكّه لحظة وصول الكرة. كل ما طوّلت كانت أقوى: ضغطة قصيرة ترمي الكرة خفيفة فوق البلوك لورا، ونص الضغطة نص القوة، و95% وفوق قوة كاملة، ولو انصدّت تنزل بملعب اللي صدّها. اضغط لحظة وصول الكرة: كل ما كان توقيتك أدق كانت الضربة أدق. العلامة الزرقاء على الأرض = مكان سقوط الكرة. شدّ العصا للخلف وأنت تضرب = لمسة خفيفة قرب الشبكة. <b>الساحقة بالركضة:</b> إذا زميلك أعدّ لك وجيت راكض من بعيد وضربتها، صدّها بالبلوك صعب، وحتى لو انصدّت تنزل الكرة غالباً بملعب الخصم.</p>
       </div>
       <button class="btn ghost" id="bRec">🏅 سجل الشلّة والإنجازات</button>
       <button class="btn ghost hide" id="bInstall">📲 ثبّت اللعبة على جوالك</button>
@@ -336,8 +336,8 @@ const TEAMC=['#2f7bff','#ff4d5e'],TEAMN=['الأزرق','الأحمر'];
 const CH=[
  {id:'taha',name:'طه',role:'مهندس كهرباء',col:'#ffd21a',sk:'الاستقبال الكهربائي',skd:'ينتقل بسرعة البرق إلى مكان سقوط الكرة ويستقبلها استقبالاً مثالياً.',ps:'أفضل صدّ (بلوك) في الملعب.',spd:1,jmp:1.06,pow:1,acc:1,blk:1.5,st:[3,4,3,3,5]},
  {id:'omar',name:'عمر',role:'مدير أعمال ومهندس',col:'#ff5a1f',sk:'الإرسال الصاروخ',skd:'إرسال ناري سريع جداً، ومن يستقبله تطير منه الكرة خارج الملعب. يُستخدم وقت إرساله.',ps:'ضربته الساحقة أقوى بكثير حين يُعدّ له زميله.',spd:1,jmp:1,pow:1.08,acc:1,blk:1,st:[3,3,5,3,3]},
- {id:'abushaker',name:'أبو شاكر',role:'طبيب أسنان',col:'#c04cff',sk:'الكلام الثقيل',skd:'يستفز الخصم فتصبح ضربته التالية بعد الإعداد ضعيفة جداً وقد تخرج من الملعب.',ps:'ضربته دقيقة جداً لكنها ليست قوية.',spd:.95,jmp:.96,pow:.82,acc:.15,blk:1,st:[3,3,2,5,3]},
- {id:'thaer',name:'ثائر',role:'مدير مطعم برغر',col:'#ffb800',sk:'عزو موظف الطوارئ',skd:'يستدعي عزو، موظف البرغر السريع اللي يجيد الاستقبال، يبقى في الملعب 30 ثانية.',ps:'الأسرع في الملعب.',spd:1.28,jmp:1,pow:1,acc:1,blk:1,st:[5,3,3,3,3]},
+ {id:'abushaker',name:'أبو شاكر',role:'طبيب أسنان',col:'#c04cff',sk:'الكلام الثقيل',skd:'يستفز الخصم فتصبح ضربته التالية بعد الإعداد ضعيفة جداً وقد تخرج من الملعب.',ps:'ضربته دقيقة جداً.',spd:.95,jmp:.96,pow:1,acc:.15,blk:1,st:[3,3,3,5,3]},
+ {id:'thaer',name:'ثائر',role:'مدير مطعم برغر',col:'#ffb800',sk:'عزو موظف الطوارئ',skd:'يستدعي عزو، موظف البرغر السريع اللي يجيد الاستقبال. يستلم المنطقة اللي كان فيها ثائر لما ضغط المهارة، ويبقى في الملعب 20 ثانية.',ps:'سريع جداً.',spd:1.15,jmp:1,pow:1,acc:1,blk:1,st:[4,3,3,3,3]},
  {id:'saffah',name:'السفاح',role:'طبيب أسنان',col:'#3aa0ff',sk:'كرسي العيادة',skd:'يجلس على كرسي طبيب الأسنان فيُعدّ الكرة إعداداً مثالياً يقوّي ضربة زميله.',ps:'يتحرك على كرسي: سريع لكن قفزه ضعيف.',spd:1.2,jmp:.8,pow:1,acc:1,blk:1,st:[4,1,3,3,3]},
  {id:'emp',name:'عزو',spd:1.15,jmp:.6,pow:.7,acc:1,blk:1},
  {id:'sadis',name:'سادس',role:'روبوت من صنع طه',col:'#22c7b8',sk:'نسخ ولصق',skd:'يصنع نسخة هولوغرام منه عند الشبكة لمدة 8 ثواني تصدّ ساحقات الخصم بروحها. الساحقة بالركضة تخترقها.',ps:'تحديث تلقائي: إذا خسر فريقه 3 نقاط ورا بعض يصير أسرع لين النقطة الجاية.',spd:1,jmp:1,pow:1,acc:1,blk:1,st:[3,3,3,4,3]}];
@@ -352,18 +352,18 @@ function segDist3(px,py,pz,ax,ay,az,bx,by,bz){const dx=bx-ax,dy=by-ay,dz=bz-az,l
 /* ================= simulation ================= */
 const EMO=['😂','🔥','😤','👏'];
 const SHC=['#ff4d5e','#2f7bff','#19b35a','#ffd23f','#c04cff','#ff9a3c','#1d1d24','#ffffff'];
-function mkP(r){const d=dirOf(r.team),lv=clamp(r.lv|0,1,5);return{name:r.name,ch:r.ch,team:r.team,owner:r.owner||'',uid:r.uid||'',lv,sh:r.sh==null?-1:r.sh,bot:!!r.bot,emp:!!r.emp,em:-1,emT:0,cel:0,sad:0,st:[0,0,0,0,0,0],x:-d*4,y:0,z:0,vx:0,vy:0,vz:0,fa:r.team===0?0:Math.PI,air:false,swing:0,bestD:99,tx:d*4,tz:0,dive:0,cd:0,sk:lv>=3?4:3,perfect:0,chair:0,cs:false,talk:0,line:0,life:r.emp?30:0,rocket:false,hitT:0,hold:false,inp:{mx:0,mz:0,tx:d*4,tz:0},sq:null,ai:{t:0,tx:-d*4,tz:0,ax:d*4,az:0}}}
+function mkP(r){const d=dirOf(r.team),lv=clamp(r.lv|0,1,5);return{name:r.name,ch:r.ch,team:r.team,owner:r.owner||'',uid:r.uid||'',lv,sh:r.sh==null?-1:r.sh,bot:!!r.bot,emp:!!r.emp,em:-1,emT:0,cel:0,sad:0,st:[0,0,0,0,0,0],x:-d*4,y:0,z:0,vx:0,vy:0,vz:0,fa:r.team===0?0:Math.PI,air:false,swing:0,bestD:99,tx:d*4,tz:0,dive:0,cd:0,sk:lv>=3?4:3,perfect:0,chair:0,cs:false,talk:0,line:0,life:r.emp?20:0,rocket:false,hitT:0,hold:false,inp:{mx:0,mz:0,tx:d*4,tz:0},sq:null,ai:{t:0,tx:-d*4,tz:0,ax:d*4,az:0}}}
 function newSim(cfg,roster){const s={cfg,players:roster.map(mkP),ball:{x:0,y:2,z:0,vx:0,vy:0,vz:0,gm:1,rocket:false,rt:-1,boost:-1,outside:false,sx:0,sz:0},score:[0,0],phase:'serve',pt:0,server:0,serveTeam:cfg.tut?0:rnd()<.5?0:1,hlT:-9,lastKind:'',serveIdx:[0,0],touches:0,lastTeam:-1,lastP:-1,debuff:[0,0],fx:[],fxId:0,banner:null,bnId:0,time:0,winner:-1,next:0,serveT:0,holo:[null,null],lossRun:[0,0],gold:false,goldUsed:!!cfg.tut,goldAt:Math.floor((cfg.target||11)*(.5+rnd()*.8)),introT:cfg.tut||cfg.nointro?0:3.4};setupServe(s,s.serveTeam);if(s.introT>0)s.phase='intro';return s}
 function teamOf(s,t,emp){return s.players.filter(p=>p.team===t&&(emp||!p.emp))}
 function fx(s,k,x,y,z,a){s.fx.push([++s.fxId,k,Math.round(x*100),Math.round(y*100),Math.round(z*100),a===undefined?-1:a]);if(s.fx.length>12)s.fx.shift()}
 function banner(s,text,col,big){s.banner=[++s.bnId,text,col||'#fff',big?1:0]}
-function homePos(s,p){const d=dirOf(p.team);if(p.emp)return[-d*4.5,-1.5];const tm=teamOf(s,p.team),k=tm.indexOf(p);if(tm.length<2)return[-d*4.8,0];if(tm.length===2)return k===0?[-d*5.7,-1.8]:[-d*2.4,1.8];return[[-d*7,-2.6],[-d*7,2.6],[-d*2.5,0]][k%3]}
+function homePos(s,p){const d=dirOf(p.team);if(p.emp)return p.hx!=null?[p.hx,p.hz]:[-d*4.5,-1.5];const tm=teamOf(s,p.team),k=tm.indexOf(p);if(tm.length<2)return[-d*4.8,0];if(tm.length===2)return k===0?[-d*5.7,-1.8]:[-d*2.4,1.8];return[[-d*7,-2.6],[-d*7,2.6],[-d*2.5,0]][k%3]}
 function setupServe(s,t){
  s.phase='serve';s.serveLive=false;s.serveTeam=t;s.serveT=0;s.touches=0;s.lastTeam=-1;s.lastP=-1;s.debuff=[0,0];
  for(const p of s.players){const h=homePos(s,p);p.x=h[0];p.z=h[1];p.y=0;p.vx=p.vy=p.vz=0;p.air=false;p.dive=0;p.swing=0;p.rocket=false;p.fa=p.team===0?0:Math.PI}
  const tp=teamOf(s,t),sv=tp[s.serveIdx[t]%tp.length],d=dirOf(t);s.server=s.players.indexOf(sv);sv.x=-d*(HL+.9);sv.z=(rnd()-.5)*3;
  const ot=tp.filter(p=>p!==sv);ot.forEach((p,k)=>{if(ot.length===1){p.x=-d*2.2;p.z=-sv.z*.5}else if(k===0){p.x=-d*2.4;p.z=-sv.z*.3}else{p.x=-d*6.2;p.z=sv.z>0?-2.6:2.6}});
- const b=s.ball;b.vx=b.vy=b.vz=0;b.rocket=false;b.gm=1;b.soft=false;b.boost=-1;b.outside=false;b.x=sv.x+d*.35;b.y=1.9;b.z=sv.z;
+ const b=s.ball;b.vx=b.vy=b.vz=0;b.rocket=false;b.gm=1;b.soft=false;b.full=-1;b.ap=-1;b.boost=-1;b.outside=false;b.x=sv.x+d*.35;b.y=1.9;b.z=sv.z;
  // golden ball: once a match, this point counts double
  if(!s.goldUsed&&(s.score[0]+s.score[1]>=s.goldAt||Math.max(s.score[0],s.score[1])>=(s.cfg.target||11)-1)){s.gold=true;s.goldUsed=true;banner(s,'🟡 الكرة الذهبية! هالنقطة بنقطتين','#ffd23f',1);fx(s,'gold',b.x,b.y,b.z)}
 }
@@ -375,7 +375,9 @@ function lob(b,tx,tz,ty,apex,clear,gm){const gg=G*(gm||1);apex=Math.max(apex,b.y
   if(clear&&Math.abs(vx)>.01){const t=-b.x/vx;if(t>0&&t<T){const yn=b.y+vy*t-.5*gg*t*t;if(yn<NETH+BR+.15){apex+=.3;continue}}}break}
  const h=Math.hypot(vx,vz);if(h>24){vx*=24/h;vz*=24/h}return[vx,vy,vz]}
 function drive(b,tx,tz,S){const dx=tx-b.x,dz=tz-b.z,D=Math.hypot(dx,dz)||.01;
- for(let Sh=S;Sh>2;Sh-=.4){const t=D/Sh,vy=(BR-b.y)/t+.5*G*t;if(Math.hypot(Sh,vy)<=S*1.03)return[dx/D*Sh,vy,dz/D*Sh]}
+ for(let Sh=S;Sh>2;Sh-=.4){const t=D/Sh,vy=(BR-b.y)/t+.5*G*t;if(Math.hypot(Sh,vy)>S*1.03)continue;
+  // a back-row attack has to clear the net: flatten the speed until it passes above the tape
+  const tc=b.x*tx<0?-b.x/(dx/D*Sh):-1;if(tc>0&&b.y+vy*tc-.5*G*tc*tc<NETH+.25)continue;return[dx/D*Sh,vy,dz/D*Sh]}
  const t=D/3;return[dx/D*3,(BR-b.y)/t+.5*G*t,dz/D*3]}
 function jitter(tx,tz,e){const a=rnd()*Math.PI*2,r=e*(.4+rnd()*.6);return[tx+Math.cos(a)*r,tz+Math.sin(a)*r]}
 function tick(s,dt){
@@ -411,7 +413,7 @@ function movePlayer(s,p,i,dt){
   if(!p.air){const gs=Math.hypot(p.vx,p.vz);p.runD=gs>spd*.78?(p.runD||0)+gs*dt:Math.max(0,(p.runD||0)-dt*8)}
   if(inp.jump&&!p.air){p.vy=7.2*c.jmp;p.air=true}
   if(inp.dive&&!p.air&&!p.emp){let dx=mx,dz=mz;if(Math.hypot(dx,dz)<.2){dx=Math.cos(p.fa);dz=Math.sin(p.fa)}const l=Math.hypot(dx,dz)||1;p.vx=dx/l*spd*1.9;p.vz=dz/l*spd*1.9;p.fa=Math.atan2(dz,dx);p.dive=.62;p.swing=0;p.bestD=99;fx(s,'dust',p.x,0,p.z)}
-  if(inp.swk&&p.swing<=0&&p.cd<=0&&p.dive<=0){p.swk=inp.swk;p.swing=.4;p.bestD=99}
+  if(inp.swk&&p.swing<=0&&p.cd<=0&&p.dive<=0){p.swk=inp.swk;p.swing=.4;p.bestD=99;p.chg=inp.swk==='hit'&&inp.pw>=0?inp.pw:-1}
   const sp=Math.hypot(p.vx,p.vz),b=s.ball;
   if(p.swing>0||p.hold)faceTo(p,Math.atan2(p.tz-p.z,p.tx-p.x),dt,12);else if(sp>1)faceTo(p,Math.atan2(p.vz,p.vx),dt,12);else faceTo(p,Math.atan2(b.z-p.z,b.x-p.x),dt,5)}
  if(p.air){p.vy-=PG*dt;p.y+=p.vy*dt;if(p.y<=0){p.y=0;p.vy=0;p.air=false}}
@@ -464,7 +466,9 @@ function autoTarget(V,p,i,kind,mx,mz){const d=dirOf(p.team);mx=mx||0;mz=mz||0;co
  const own=V.lastTeam===p.team&&V.phase==='play',nt=own?V.touches+1:1;
  if(kind==='pass'&&nt<3){const ms=V.players.filter((q,k)=>k!==i&&q.team===p.team&&!q.emp);let mate=null;if(ms.length){if(nt===1)mate=ms.reduce((a,q)=>Math.abs(q.x)<Math.abs(a.x)?q:a);else{const lt=V.players[V.lastP],c2=ms.filter(q=>q!==lt);mate=(c2.length?c2:ms).reduce((a,q)=>Math.abs(q.x)<Math.abs(a.x)?q:a)}}
   if(nt===1)return[-d*1.8,clamp(mate?(mate.z+p.z)*.5:p.z*.6,-HW+1,HW-1)];
-  return[-d*1.4,clamp(mate?mate.z:p.z,-HW+1,HW-1)]}
+  // the setter picks: stick toward one end of the net = a set to that side, otherwise the middle back (back-row attack)
+  if(mate)return steer&&Math.abs(lat)>=Math.abs(fwd)*.75?[-d*1.3,Math.sign(lat)*HW*.62]:[-d*HL*.5,0];
+  return[-d*1.4,clamp(p.z,-HW+1,HW-1)]}
  const spike=kind==='hit'&&p.air;
  if(steer){const depth=spike?clamp(HL*.55+fwd*3.4,1.2,HL-.8):clamp(HL*.6+fwd*2.8,2,HL-1);return[d*depth,clamp(p.z+lat*4,-HW+.6,HW-.6)]}
  return away(spike?[[d*(HL-1.5),HW-1],[d*(HL-1.5),-HW+1],[d*3.2,HW-.9],[d*3.2,-HW+.9],[d*1.4,0]]:[[d*(HL-1.8),HW-1.3],[d*(HL-1.8),-HW+1.3],[d*HL*.5,0]])}
@@ -499,7 +503,7 @@ function rocketCheck(s,p,i){const b=s.ball;if(!(b.rocket&&b.rt!==p.team))return 
 function body(s,p,i){const b=s.ball;const prev=s.lastTeam;if(!touchCount(s,p,i))return;if(rocketCheck(s,p,i))return;b.gm=1;s.lastKind='body';
  const d=dirOf(p.team),own=s.touches>=3;let tx=own?d*HL*.5:-d*2.2,tz=own?0:p.z*.5;[tx,tz]=jitter(tx,tz,1.8);const v=lob(b,tx,tz,own?BR:1.6,Math.max(b.y,1.6)+1.8,own,1);b.vx=v[0];b.vy=v[1];b.vz=v[2];fx(s,'hit',b.x,b.y,b.z,i)}
 function hit(s,p,i,q){const b=s.ball,c=CH[p.ch],d=dirOf(p.team),inSpd=Math.hypot(b.vx,b.vy,b.vz);
- const prevTeam=s.lastTeam,prevP=s.lastP;let kind=p.swk==='hit'?'hit':'pass';if(kind==='hit'&&!p.air&&!p.bot&&s.lastTeam!==p.team&&inSpd>14&&teamOf(s,p.team).length>1&&Math.hypot(p.inp.mx||0,p.inp.mz||0)<.35)kind='pass';const tg=aimFor(s,p,i,kind);if(!touchCount(s,p,i))return;if(rocketCheck(s,p,i))return;b.gm=1;
+ const prevTeam=s.lastTeam,prevP=s.lastP;let kind=p.swk==='hit'?'hit':'pass';if(kind==='hit'&&!p.air&&!p.bot&&s.lastTeam!==p.team&&inSpd>14&&teamOf(s,p.team).length>1&&Math.hypot(p.inp.mx||0,p.inp.mz||0)<.35)kind='pass';const tg=aimFor(s,p,i,kind);if(!touchCount(s,p,i))return;if(rocketCheck(s,p,i))return;b.gm=1;b.ap=-1;b.full=-1;
  if(p.cs){p.cs=false;p.chair=1;const mate=teamOf(s,p.team).find(q2=>q2!==p);const az=mate?clamp(mate.z,-3,3):clamp(p.z,-3,3);const v=lob(b,-d*1.2,az,2.8,Math.max(b.y,2.8)+2.2,false,1);b.vx=v[0];b.vy=v[1];b.vz=v[2];b.boost=p.team;fx(s,'chairset',b.x,b.y,b.z,i);banner(s,'إعداد العيادة المثالي!',c.col);return}
  const perfect=p.perfect>0||p.emp;if(p.perfect>0)p.perfect=0;
  let tx=tg[0],tz=tg[1];const over=sideOf(tx)!==p.team;b.soft=kind==='hit'&&!p.air&&over;
@@ -518,19 +522,27 @@ function attack(s,p,i,q,setByMate,tx,tz){const b=s.ball,c=CH[p.ch],d=dirOf(p.tea
  const blk=s.players.find(q=>q.team!==p.team&&!q.emp&&q.air&&Math.abs(q.x)<1.7&&Math.abs(q.z-b.z)<1.7);
  if(blk&&Math.abs(tx)<2.6&&Math.abs(tz)<HW+.5){s.lastKind='tip';s.hlT=s.time;s.hlQ=.5;tx=d*(HL-1.7);tz=clamp(b.z+(b.z>=blk.z?1:-1)*2.6,-HW+.8,HW-.8);[tx,tz]=jitter(tx,tz,(1-q)*1.3*c.acc);const v=lob(b,tx,tz,BR,NETH+2.3,true,1);b.vx=v[0];b.vy=v[1];b.vz=v[2];fx(s,'feint',b.x,b.y,b.z,i);banner(s,'ضربة خادعة فوق البلوك!',c.col);return}
  if(Math.abs(tx)<2.6&&Math.abs(tz)<HW+.5){s.lastKind='tip';[tx,tz]=jitter(tx,tz,(1-q)*1.2*c.acc);const v=lob(b,tx,tz,BR,NETH+.9,true,1);b.vx=v[0];b.vy=v[1];b.vz=v[2];fx(s,'tip',b.x,b.y,b.z,i);return}
- p.st[1]++;s.hlT=s.time;s.hlQ=q;
+ // hold-to-charge: a light press lobs it over the block to the back, 95%+ is the full-power spike
+ const ch=p.bot?botCharge(s):p.chg>=0?p.chg:1,full=ch>=.95;
+ if(ch<.25){s.lastKind='tip';s.hlT=s.time;s.hlQ=.5;tx=d*clamp(Math.abs(tx),HL*.6,HL-1.2);[tx,tz]=jitter(tx,tz,(1-q)*1.2*c.acc);const v=lob(b,tx,tz,BR,NETH+2.3,true,1);b.vx=v[0];b.vy=v[1];b.vz=v[2];b.soft=true;fx(s,'feint',b.x,b.y,b.z,i);banner(s,'ضربة خفيفة فوق البلوك!',c.col);return}
+ p.st[1]++;s.hlT=s.time;s.hlQ=q;b.full=full?p.team:-1;
  const ap=setByMate&&(p.runD||0)>=2.5;b.ap=ap?p.team:-1;if(ap)s.hlQ=Math.max(q,.8);
- let S=19*c.pow*(.8+.2*q)*(om?1.4:1)*(boost?1.25:1)*(ap?1.12:1),e=boost?0:(1-q)*1.4*c.acc+botErr(s,p);
+ let S=19*c.pow*(.8+.2*q)*(full?1:Math.max(.5,ch))*(om?1.4:1)*(boost?1.25:1)*(ap?1.12:1),e=boost?0:(1-q)*1.4*c.acc+botErr(s,p);
  if(s.debuff[p.team]>0){s.debuff[p.team]=0;S*=.45;e=3.5;fx(s,'weak',b.x,b.y,b.z,i);banner(s,'الكلام أثّر فيه!',CH[2].col)}
  [tx,tz]=jitter(tx,tz,e);const v=drive(b,tx,tz,S);b.vx=v[0];b.vy=v[1];b.vz=v[2];
  fx(s,boost||om||ap?'megaspike':'spike',b.x,b.y,b.z,i);if(om)banner(s,ap?'ضربة عمر الجبارة بالركضة!':'ضربة عمر الجبارة!',c.col);else if(ap)banner(s,'ساحقة بالركضة! 🏃💥',c.col)}
+// a set travelling back toward the hitter (middle-back set) reaches the hand late: stand closer to where it is at hitting height
+const atkLead=(b,d)=>d*b.vx<0?clamp(b.vx*.2,-.5,.5):0;
+// bots charge like a player: sometimes a light shot over the block, otherwise medium or full power
+function botCharge(s){const r=rnd();return r<.12?.1:r<[.6,.48,.36][s.cfg.diff|0]?.5+rnd()*.44:.96+rnd()*.04}
 function doBlock(s,p,i){const b=s.ball,c=CH[p.ch],d=dirOf(p.team),sp=Math.hypot(b.vx,b.vy,b.vz),st=c.blk;
- const ap=b.ap>=0&&b.ap!==p.team;b.ap=-1;
+ const ap=b.ap>=0&&b.ap!==p.team,fl=b.full>=0&&b.full!==p.team;b.ap=-1;b.full=-1;
  s.lastTeam=p.team;s.lastP=i;s.touches=0;p.cd=.35;p.hitT=.2;b.outside=false;p.st[2]++;s.hlT=s.time;s.lastKind='block';
  // a running-approach spike is too heavy: the block only deflects it, into the blocker's own court (90%) or out (10%)
- if(ap){if(Math.abs(b.x)<.5)b.x=-d*(BR+.1);b.gm=1;b.boost=-1;b.rocket=false;let tx,tz,v;
-  if(rnd()<.1){tx=-d*(HL+1.8+rnd()*1.8);tz=(b.z>=0?1:-1)*(HW+.8+rnd()*1.8);v=lob(b,tx,tz,BR,Math.max(b.y,NETH)+1.2,false,1);banner(s,'البلوك طيّرها برّا الملعب!',c.col)}
-  else{tx=-d*(1.6+rnd()*(HL*.55));tz=clamp(b.z+(rnd()-.5)*3,-HW+.8,HW-.8);v=lob(b,tx,tz,BR,Math.max(b.y,NETH)+.7,false,1);banner(s,'صدّها… بس الكرة نزلت بملعبه!',c.col)}
+ // a full-power spike (95%+) also bounces softly into the blocker's own court
+ if(ap||fl){if(Math.abs(b.x)<.5)b.x=-d*(BR+.1);b.gm=1;b.boost=-1;b.rocket=false;let tx,tz,v;
+  if(ap&&rnd()<.1){tx=-d*(HL+1.8+rnd()*1.8);tz=(b.z>=0?1:-1)*(HW+.8+rnd()*1.8);v=lob(b,tx,tz,BR,Math.max(b.y,NETH)+1.2,false,1);banner(s,'البلوك طيّرها برّا الملعب!',c.col)}
+  else{tx=-d*(1.6+rnd()*(HL*.55));tz=clamp(b.z+(rnd()-.5)*3,-HW+.8,HW-.8);v=lob(b,tx,tz,BR,Math.max(b.y,NETH)+.7,false,1);banner(s,ap?'صدّها… بس الكرة نزلت بملعبه!':'ساحقة كاملة 💯 نزلت بملعب اللي صدّها!',c.col)}
   b.vx=v[0];b.vy=v[1];b.vz=v[2];fx(s,'block',b.x,b.y,b.z,i);return}
  if(Math.abs(b.x)<.5)b.x=d*(BR+.1);b.vx=d*(2.5+sp*.22*st);b.vy=-(1+Math.abs(b.vy)*.25)*st;b.vz=b.vz*.3+(rnd()-.5)*2;b.gm=1;b.boost=-1;b.rocket=false;
  fx(s,'block',b.x,b.y,b.z,i);banner(s,c.id==='taha'?'بلوك كهربائي!':'بلوك!',c.col)}
@@ -539,7 +551,7 @@ function useSkill(s,p,i){if(p.sk<=0||p.emp)return;const c=CH[p.ch],d=dirOf(p.tea
   case'taha':if(s.phase==='play'&&p.perfect<=0){const pr=predict(b,1.1);if(sideOf(pr.x)===p.team&&Math.abs(pr.z)<HW+4){fx(s,'zap',p.x,1,p.z);p.x=p.team===0?clamp(pr.x-d*.35,-HL-4.5,-.32):clamp(pr.x-d*.35,.32,HL+4.5);p.z=clamp(pr.z,-HW-3.5,HW+3.5);p.y=0;p.vx=p.vy=p.vz=0;p.air=false;p.dive=0;p.perfect=3.5;fx(s,'zap',p.x,1,p.z);banner(s,'طه: استقبال كهربائي!',c.col);ok=true}}break;
   case'omar':if(s.phase==='serve'&&s.server===i&&!p.rocket){p.rocket=true;fx(s,'fire',p.x,1,p.z);banner(s,'عمر يجهّز الصاروخ…',c.col);ok=true}break;
   case'abushaker':{const o=1-p.team;if((s.phase==='play'||s.phase==='serve')&&s.debuff[o]<=0){s.debuff[o]=12;p.talk=3;p.line=Math.floor(rnd()*LINES.length);fx(s,'talk',p.x,2.5,p.z,i);ok=true}}break;
-  case'thaer':if(s.phase!=='over'&&!s.players.some(q=>q.emp&&q.team===p.team)){const e=mkP({name:CH[5].name,ch:5,team:p.team,bot:true,emp:true});e.x=p.team===0?clamp(p.x-d*1.2,-12,-.5):clamp(p.x-d*1.2,.5,12);e.z=clamp(p.z+(p.z>0?-1.5:1.5),-6,6);s.players.push(e);fx(s,'summon',e.x,.8,e.z);banner(s,'ثائر استدعى عزو!',c.col);ok=true}break;
+  case'thaer':if(s.phase!=='over'&&!s.players.some(q=>q.emp&&q.team===p.team)){const e=mkP({name:CH[5].name,ch:5,team:p.team,bot:true,emp:true});e.hx=-d*clamp(Math.abs(p.x),1.2,HL-1);e.hz=clamp(p.z,-HW+.8,HW-.8);e.x=e.hx;e.z=clamp(e.hz+(e.hz>0?-.9:.9),-HW,HW);s.players.push(e);fx(s,'summon',e.x,.8,e.z);banner(s,'ثائر استدعى عزو!',c.col);ok=true}break;
   case'saffah':if(s.phase!=='over'&&!p.cs){p.cs=true;p.chair=12;fx(s,'chair',p.x,1,p.z);banner(s,'السفاح فتح العيادة!',c.col);ok=true}break;
   case'sadis':if((s.phase==='play'||s.phase==='serve')&&!s.holo[p.team]){s.holo[p.team]={z:clamp(p.z,-HW+.5,HW-.5),t:8,jt:0,pk:-1};fx(s,'holo',-d*.55,1.2,s.holo[p.team].z,i);banner(s,'Ctrl+C… Ctrl+V… نسخة جاهزة! 🤖',c.col);ok=true}break}
  if(ok)p.sk--}
@@ -566,10 +578,12 @@ function botThink(s,p,i,dt){const inp=p.inp,b=s.ball,c=CH[p.ch],d=dirOf(p.team),
   const pr=predict(b,1.1),mine=sideOf(pr.x)===p.team&&Math.abs(pr.z)<8.5;ai.pr=pr;let resp=null;
   const own=s.lastTeam===p.team&&s.touches>=1;
   if(mine){const tm=teamOf(s,p.team,true);let cands=tm.filter(q=>!(own&&s.players[s.lastP]===q&&tm.length>1));if(own)cands=cands.filter(q=>!q.emp);if(!cands.length)cands=tm.filter(q=>!q.emp);
-   resp=cands.reduce((a,q)=>Math.hypot(q.x-pr.x,q.z-pr.z)<Math.hypot(a.x-pr.x,a.z-pr.z)?q:a,cands[0])}
+   resp=cands.reduce((a,q)=>Math.hypot(q.x-pr.x,q.z-pr.z)<Math.hypot(a.x-pr.x,a.z-pr.z)?q:a,cands[0]);
+   // عزو owns the zone where ثائر summoned him: he takes the opponents' balls that land around it
+   const zo=!own&&tm.find(q=>q.emp&&q.hx!=null&&Math.hypot(pr.x-q.hx,pr.z-q.hz)<2.4);if(zo)resp=zo}
   const srv=s.serveLive&&s.lastTeam===p.team;ai.resp=resp===p&&!(own&&s.touches>=3)&&!srv;const nt=own?s.touches+1:1;
   ai.attack=ai.resp&&!p.emp&&(nt>=3||(nt===2&&rnd()<.18&&Math.abs(pr.x)<2.5))&&(()=>{const key=s.lastTeam+'|'+s.touches+'|'+s.lastP+'|'+s.score[0]+'-'+s.score[1];if(ai.atkK!==key){ai.atkK=key;ai.atk=rnd()<[.4,.85,1][df]}return ai.atk})();
-  if(ai.resp){if(ai.attack){const hp=predict(b,2.95-(1-c.jmp)*1.3);ai.tx=hp.x-d*.45;ai.tz=hp.z}else{ai.tx=pr.x-d*.35;ai.tz=pr.z}}
+  if(ai.resp){if(ai.attack){const hp=predict(b,2.95-(1-c.jmp)*1.3);ai.tx=hp.x-d*.45-atkLead(b,d);ai.tz=hp.z}else{ai.tx=pr.x-d*.35;ai.tz=pr.z}}
   else{const h=homePos(s,p);ai.tx=h[0];ai.tz=h[1];if(own&&s.touches===1&&teamOf(s,p.team).length>1&&s.players[s.lastP]!==p){}}
   if(ai.attack||nt>=3){if(rnd()<.15){ai.ax=d*(1+rnd()*1.2);ai.az=(rnd()-.5)*6}else{ai.ax=d*(2.5+rnd()*(HL-4));ai.az=(rnd()-.5)*HW*1.5}}
   else if(nt===1){ai.ax=-d*1.5;ai.az=(rnd()-.5)*1.5}
@@ -585,7 +599,7 @@ function botThink(s,p,i,dt){const inp=p.inp,b=s.ball,c=CH[p.ch],d=dirOf(p.team),
  const full=s.lastTeam===p.team&&(s.touches>=3||s.serveLive);
  if(full&&!ai.resp){const dx=p.x-b.x,dz=p.z-b.z,l=Math.hypot(dx,dz);if(l<1.2){inp.mx=dx/(l||1);inp.mz=dz/(l||1)}}
  if(!full&&p.swing<=0&&p.cd<=0&&dd<reach*(ai.resp?[.62,.45,.3][df]+rnd()*.4:.5))inp.swk=(ai.attack||(s.lastTeam===p.team&&s.touches>=2))?'hit':'pass';
- if(ai.resp&&ai.attack&&!p.air){const hp=predict(b,2.95-(1-c.jmp)*1.3);if(Math.hypot(hp.x-d*.45-p.x,hp.z-p.z)<.9&&hp.t<.33*c.jmp+.03&&hp.t>.05)inp.jump=true}
+ if(ai.resp&&ai.attack&&!p.air){const hp=predict(b,2.95-(1-c.jmp)*1.3);if(Math.hypot(hp.x-d*.45-atkLead(b,d)-p.x,hp.z-p.z)<.9&&hp.t<.33*c.jmp+.03&&hp.t>.05)inp.jump=true}
  if(ai.resp&&!ai.attack&&!p.air&&!p.emp&&ai.pr){const dist=Math.hypot(ai.tx-p.x,ai.tz-p.z);if(dist>1.5&&ai.pr.t<.45&&ai.pr.t>.12&&rnd()<[.12,.35,.55][df])inp.dive=true}}
 function inputArr(p,a){if(!a)return;const i=p.inp;i.mx=a[0]/100;i.mz=a[1]/100;i.hold=!!a[4];i.tx=a[5]/100;i.tz=a[6]/100;
  if(!p.sq){p.sq=[a[2],a[3],a[7],a[8],a[10],a[11]];return}
@@ -1212,13 +1226,18 @@ function camBasis(){const f=new T3.Vector3();camera.getWorldDirection(f);f.y=0;f
 function localArr(V){let jx=0,jy=0;if(L.stick){jx=L.stick.vx;jy=L.stick.vy}if(L.keys.l)jx-=1;if(L.keys.r)jx+=1;if(L.keys.u)jy+=1;if(L.keys.d)jy-=1;
  const B=camBasis();let mx=B.fx*jy+B.rx*jx,mz=B.fz*jy+B.rz*jx;const m=Math.hypot(mx,mz);if(m>1){mx/=m;mz/=m}L.mx=mx;L.mz=mz;
  return[Math.round(mx*100),Math.round(mz*100),L.js,L.ds,0,0,0,L.ps,L.ss,0,L.hs,L.es,L.ei,L.pw]}
-L.es=0;L.ei=-1;L.pw=-1;L.svS=-1;
+L.es=0;L.ei=-1;L.pw=-1;L.svS=-1;L.chS=-1;L.jAt=-1e9;
+// spike charge: press «ضرب» in the air, hold, release to hit; full in 0.42 s (a jump lasts about 0.65 s)
+const CHT=420;
+function chargeVal(){return L.chS<0?-1:Math.min(1,(performance.now()-L.chS)/CHT)}
+function airNow(){const V=mode==='client'?cview:sim,me=V&&V.players[myIdx];return!!me&&(me.air||performance.now()-L.jAt<650)}
+function releaseHit(){if(L.chS<0)return;L.pw=Math.round(chargeVal()*100);L.chS=-1;L.hs++}
 function meterVal(){if(L.svS<0)return-1;const m=((performance.now()-L.svS)/1050)%2;return m<1?m:2-m}
 function iServe(){const V=mode==='client'?cview:sim;return!!(V&&V.phase==='serve'&&V.server===myIdx&&myIdx>=0)}
 let emoCool=0;function sendEmo(k){const now=performance.now();if(now<emoCool)return;emoCool=now+1200;au();L.es++;L.ei=k;play('pop');const el=$('#emo');el.classList.add('cool');setTimeout(()=>el.classList.remove('cool'),1200)}
 document.querySelectorAll('#emo button').forEach(b=>b.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();sendEmo(+b.dataset.e)}));
 function inGame(){return mode==='offline'||mode==='host'||mode==='client'}
-function press(k){if(k==='jump')L.js++;else if(k==='dive')L.ds++;else if(k==='pass')L.ps++;else if(k==='hit'){L.pw=iServe()?Math.round(meterVal()*100):-1;L.hs++}else L.ss++}
+function press(k){if(k==='jump'){L.js++;L.jAt=performance.now()}else if(k==='dive')L.ds++;else if(k==='pass')L.ps++;else if(k==='hit'){if(!iServe()&&airNow()){L.chS=performance.now();return}L.pw=iServe()?Math.round(meterVal()*100):-1;L.hs++}else L.ss++}
 uic.addEventListener('pointerdown',e=>{au();if(!inGame())return;e.preventDefault();const x=e.clientX,y=e.clientY;
  if(e.pointerType==='mouse'){press(e.button===2?'pass':'hit');return}
  L.touchUI=true;try{uic.setPointerCapture(e.pointerId)}catch(err){}
@@ -1227,15 +1246,20 @@ uic.addEventListener('pointerdown',e=>{au();if(!inGame())return;e.preventDefault
  if(x<cw*.5){L.stick={id:e.pointerId,ox:x,oy:y,x,y,vx:0,vy:0};return}},{passive:false});
 uic.addEventListener('pointermove',e=>{if(!inGame()||e.pointerType==='mouse')return;const x=e.clientX,y=e.clientY;
  const s=L.stick;if(s&&s.id===e.pointerId){s.x=x;s.y=y;let vx=(x-s.ox)/(L.R*1.1),vy=-(y-s.oy)/(L.R*1.1);const l=Math.hypot(vx,vy);if(l>1){vx/=l;vy/=l}s.vx=vx;s.vy=vy}});
-function pUp(e){if(e.pointerType==='mouse')return;L.btn.delete(e.pointerId);if(L.stick&&L.stick.id===e.pointerId)L.stick=null}
+function pUp(e){if(e.pointerType==='mouse'){if(e.button===0)releaseHit();return}if(L.btn.get(e.pointerId)==='hit')releaseHit();L.btn.delete(e.pointerId);if(L.stick&&L.stick.id===e.pointerId)L.stick=null}
 uic.addEventListener('pointerup',pUp);uic.addEventListener('pointercancel',pUp);uic.addEventListener('contextmenu',e=>e.preventDefault());
 const KM={KeyA:'l',ArrowLeft:'l',KeyD:'r',ArrowRight:'r',KeyW:'u',ArrowUp:'u',KeyS:'d',ArrowDown:'d'};
 addEventListener('keydown',e=>{if(!inGame()||e.target.tagName==='INPUT')return;au();if(KM[e.code]){L.keys[KM[e.code]]=true;e.preventDefault()}
- if(e.repeat)return;if(e.code==='Space'){L.js++;e.preventDefault()}if(e.code==='ShiftLeft'||e.code==='ShiftRight')L.ds++;if(e.code==='KeyE'||e.code==='KeyQ')L.ss++;if(e.code==='KeyJ')L.ps++;if(e.code==='KeyK'||e.code==='Enter')press('hit');if(e.code>='Digit1'&&e.code<='Digit4')sendEmo(+e.code.slice(5)-1)});
-addEventListener('keyup',e=>{if(KM[e.code])L.keys[KM[e.code]]=false});
+ if(e.repeat)return;if(e.code==='Space'){press('jump');e.preventDefault()}if(e.code==='ShiftLeft'||e.code==='ShiftRight')L.ds++;if(e.code==='KeyE'||e.code==='KeyQ')L.ss++;if(e.code==='KeyJ')L.ps++;if(e.code==='KeyK'||e.code==='Enter')press('hit');if(e.code>='Digit1'&&e.code<='Digit4')sendEmo(+e.code.slice(5)-1)});
+addEventListener('keyup',e=>{if(KM[e.code])L.keys[KM[e.code]]=false;if(e.code==='KeyK'||e.code==='Enter')releaseHit()});
 function drawUI(V,demo){const c=ui;c.setTransform(dprU,0,0,dprU,0,0);c.clearRect(0,0,cw,chh);if(demo)return;const me=V.players[myIdx];
  c.textAlign='center';c.textBaseline='middle';
  const svNow=!!(me&&V.phase==='serve'&&V.server===myIdx);if(!svNow)L.svS=-1;else if(L.svS<0)L.svS=performance.now();
+ if(L.chS>=0&&(!me||!airNow()))L.chS=-1;
+ if(L.chS>=0){const v=chargeVal(),W=Math.min(300,cw*.42),H=16,x0=cw/2-W/2,y1=(L.touchUI?chh*.3+40:chh-70)+24,zs=[[0,.25,'#5b9bff'],[.25,.95,'#ff9a3c'],[.95,1,'#ffd23f']];
+  c.fillStyle='rgba(20,10,40,.7)';c.fillRect(x0-4,y1-4,W+8,H+8);c.globalAlpha=.3;zs.forEach(z=>{c.fillStyle=z[2];c.fillRect(x0+z[0]*W,y1,(z[1]-z[0])*W,H)});c.globalAlpha=1;
+  c.fillStyle=v<.25?zs[0][2]:v<.95?zs[1][2]:zs[2][2];c.fillRect(x0,y1,v*W,H);c.fillStyle='#fff';c.fillRect(x0+.95*W-1,y1-3,2,H+6);
+  c.font='800 13px Tajawal, sans-serif';c.lineWidth=4;c.strokeStyle='rgba(20,10,30,.8)';const lb=v<.25?'خفيفة فوق البلوك':v<.95?'قوة '+Math.round(v*100)+'%':'قوة كاملة! 💯';c.strokeText(lb,cw/2,y1+H+14);c.fillStyle='#fff';c.fillText(lb,cw/2,y1+H+14)}
  if(svNow&&!me.rocket){const v=meterVal(),W=Math.min(300,cw*.42),H=16,x0=cw/2-W/2,y1=(L.touchUI?chh*.3+40:chh-70)+24;
   c.fillStyle='rgba(20,10,40,.7)';c.fillRect(x0-4,y1-4,W+8,H+8);const zs=[[0,.38,'#5b9bff'],[.38,.68,'#ffd23f'],[.68,.9,'#3ddc6e'],[.9,1,'#ff4d5e']];
   zs.forEach(z=>{c.fillStyle=z[2];c.fillRect(x0+z[0]*W,y1,(z[1]-z[0])*W,H)});c.fillStyle='#fff';c.fillRect(x0+v*W-3,y1-6,6,H+12);c.strokeStyle='#1d1230';c.lineWidth=2;c.strokeRect(x0+v*W-3,y1-6,6,H+12);
@@ -1428,7 +1452,7 @@ const TSTEPS=[
  {t:'١. الحركة',p:'حرّك لاعبك بالعصا (أو WASD) إلى الدائرة الخضراء'},
  {t:'٢. الإعداد',p:'بنرمي لك كرة. روح للعلامة الزرقاء واضغط «إعداد» لما توصلك'},
  {t:'٣. الضرب',p:'اضغط «ضرب» لما توصلك الكرة عشان ترسلها لملعب الخصم'},
- {t:'٤. الساحقة',p:'الكرة بتجي عالية قرب الشبكة: وقف تحتها، اقفز واضغط «ضرب» وأنت في الهوا عشان تسحق'},
+ {t:'٤. الساحقة',p:'الكرة بتجي عالية قرب الشبكة: وقف تحتها واقفز، واضغط «ضرب» مطوّل وأنت في الهوا وفكّه لحظة وصول الكرة. كل ما طوّلت كانت الساحقة أقوى'},
  {t:'٥. الإرسال',p:'وقّف المؤشر على اللون الأخضر واضغط «ضرب»'},
  {t:'٦. المهارة',p:'زر المهارة (أو E) يشغّل قدرة شخصيتك الخاصة، 3 مرات بكل مباراة. استخدمه وقت اللعب في اللحظة المناسبة!'}];
 function startTut(){savePrefs();const ro=[{name:myName(),ch:myCh,team:0,owner:'me',sh:myShirt}];myId='me';sim=newSim({mode:1,target:99,diff:1,court:courtSel,tut:1},ro);sim.tut=true;TUT.on=true;startGame('offline');$('#hud').classList.add('hide');$('#emo').classList.add('hide');tutGo(0)}
@@ -1454,7 +1478,7 @@ function tutTick(dt){const s=sim,me=s.players[0],k=TUT.step;TUT.t+=dt;
  if(TUT.st==='fly'&&s.phase==='play'&&(k===1&&s.tutLast==='pass'||k===3&&s.tutLast==='spike')){tutOk();return}
  if(TUT.st==='fly'&&s.phase==='tut'){const L2=s.tutLast;
   const ok=k===1?L2==='pass':k===2?(L2==='hit'||L2==='spike')&&s.tutEv==='over':L2==='spike';
-  if(ok)tutOk();else{tutFail(k===1?'اضغط «إعداد» لما تكون الكرة قريبة منك':k===2?'اضغط «ضرب» لما توصلك الكرة':'وقف تحت الكرة قرب الشبكة، اقفز واضغط «ضرب» وأنت في الهوا');TUT.st='toss';TUT.t=-1}}}
+  if(ok)tutOk();else{tutFail(k===1?'اضغط «إعداد» لما تكون الكرة قريبة منك':k===2?'اضغط «ضرب» لما توصلك الكرة':'وقف تحت الكرة قرب الشبكة واقفز، واضغط «ضرب» مطوّل وأنت في الهوا وفكّه لحظة وصولها');TUT.st='toss';TUT.t=-1}}}
 $('#bTut').onclick=()=>{au();startTut()};
 function startGame(m){maxDef=0;QUAL.done=false;QUAL.t=0;QUAL.acc=0;QUAL.n=0;musStop();crowdAmb(true);COM.rally=0;RP.on=false;RP.buf=[];RP.pend=[];mode=m;lastFx=0;fxInit=m==='client';bnSeen=-1;hudSig='';modelSig='';L.aimReset=true;showScreen(null);acc=0;checkRot()}
 function backToMenu(msg){try{net.close()}catch(e){}crowdAmb(false);TUT.on=false;RP.on=false;if(tutMk)tutMk.visible=false;try{speechSynthesis.cancel()}catch(e){}musStart();mode='menu';setTimeout(()=>{menuPres();roomsSig='';roomsUpd()},50);sim=null;cview=null;isHost=false;dirPub();rejoinUpd();modelSig='';showScreen('#menu');try{showInfo()}catch(e){}$('#over').classList.add('hide');$('#rot').classList.add('hide');if(msg)toast(msg)}
