@@ -279,7 +279,7 @@ input:focus{outline:none;border-color:var(--y)}
       </div>
       <div class="box">
         <h3>طريقة اللعب</h3>
-        <p class="note" style="margin:0">العصا على اليسار للحركة. التصويب تلقائي: الدائرة الصفراء تبيّن وين بتروح الكرة، وتقدر توجّهها بالعصا. زر <b>«إعداد»</b> يرفع الكرة لزميلك (أو لنفسك)، ولما تعدّ الكرة لزميلك تختار أنت الجهة: حرّك العصا لجهة طرف الشبكة اللي تبيه (يمين الشبكة أو يسارها)، أو اتركها (أو اسحبها لورا) للإعداد في نص الملعب من ورا لزميلك يضرب من هناك. وزر <b>«ضرب»</b> يرسلها لملعب الخصم، وإذا ضربت بدون قفز تطلع ضربة خفيفة عالية فوق البلوك توجّهها بالعصا. الساحقة لازم تقفز وتضرب وأنت في الهوا. اضغط لحظة وصول الكرة: كل ما كان توقيتك أدق كانت الضربة أدق. العلامة الزرقاء على الأرض = مكان سقوط الكرة. شدّ العصا للخلف وأنت تضرب = لمسة خفيفة قرب الشبكة. <b>الساحقة بالركضة:</b> إذا زميلك أعدّ لك وجيت راكض من بعيد أو من مسافة متوسطة وضربتها، صدّها بالبلوك صعب، وحتى لو انصدّت تنزل الكرة غالباً بملعب الخصم.</p>
+        <p class="note" style="margin:0">العصا على اليسار للحركة. التصويب تلقائي: الدائرة الصفراء تبيّن وين بتروح الكرة، وتقدر توجّهها بالعصا. زر <b>«إعداد»</b> يرفع الكرة لزميلك (أو لنفسك)، وزر <b>«ضرب»</b> يرسلها لملعب الخصم، وإذا ضربت بدون قفز تطلع ضربة خفيفة عالية فوق البلوك توجّهها بالعصا. الساحقة لازم تقفز وتضرب وأنت في الهوا. اضغط لحظة وصول الكرة: كل ما كان توقيتك أدق كانت الضربة أدق. العلامة الزرقاء على الأرض = مكان سقوط الكرة. شدّ العصا للخلف وأنت تضرب = لمسة خفيفة قرب الشبكة. <b>الساحقة بالركضة:</b> إذا زميلك أعدّ لك وجيت راكض من بعيد أو من مسافة متوسطة وضربتها، صدّها بالبلوك صعب، وحتى لو انصدّت تنزل الكرة غالباً بملعب الخصم.</p>
       </div>
       <button class="btn ghost" id="bRec">🏅 سجل الشلّة والإنجازات</button>
       <button class="btn ghost hide" id="bInstall">📲 ثبّت اللعبة على جوالك</button>
@@ -466,9 +466,7 @@ function autoTarget(V,p,i,kind,mx,mz){const d=dirOf(p.team);mx=mx||0;mz=mz||0;co
  const own=V.lastTeam===p.team&&V.phase==='play',nt=own?V.touches+1:1;
  if(kind==='pass'&&nt<3){const ms=V.players.filter((q,k)=>k!==i&&q.team===p.team&&!q.emp);let mate=null;if(ms.length){if(nt===1)mate=ms.reduce((a,q)=>Math.abs(q.x)<Math.abs(a.x)?q:a);else{const lt=V.players[V.lastP],c2=ms.filter(q=>q!==lt);mate=(c2.length?c2:ms).reduce((a,q)=>Math.abs(q.x)<Math.abs(a.x)?q:a)}}
   if(nt===1)return[-d*1.8,clamp(mate?(mate.z+p.z)*.5:p.z*.6,-HW+1,HW-1)];
-  // the setter picks: stick toward one end of the net = a set to that side, otherwise the middle back (back-row attack)
-  if(mate)return steer&&Math.abs(lat)>=Math.abs(fwd)*.75?[-d*1.3,Math.sign(lat)*HW*.62]:[-d*HL*.5,0];
-  return[-d*1.4,clamp(p.z,-HW+1,HW-1)]}
+  return[-d*1.4,clamp(mate?mate.z:p.z,-HW+1,HW-1)]}
  const spike=kind==='hit'&&p.air;
  if(steer){const depth=spike?clamp(HL*.55+fwd*3.4,1.2,HL-.8):clamp(HL*.6+fwd*2.8,2,HL-1);return[d*depth,clamp(p.z+lat*4,-HW+.6,HW-.6)]}
  return away(spike?[[d*(HL-1.5),HW-1],[d*(HL-1.5),-HW+1],[d*3.2,HW-.9],[d*3.2,-HW+.9],[d*1.4,0]]:[[d*(HL-1.8),HW-1.3],[d*(HL-1.8),-HW+1.3],[d*HL*.5,0]])}
