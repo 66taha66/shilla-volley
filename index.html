@@ -1227,8 +1227,8 @@ function localArr(V){let jx=0,jy=0;if(L.stick){jx=L.stick.vx;jy=L.stick.vy}if(L.
  const B=camBasis();let mx=B.fx*jy+B.rx*jx,mz=B.fz*jy+B.rz*jx;const m=Math.hypot(mx,mz);if(m>1){mx/=m;mz/=m}L.mx=mx;L.mz=mz;
  return[Math.round(mx*100),Math.round(mz*100),L.js,L.ds,0,0,0,L.ps,L.ss,0,L.hs,L.es,L.ei,L.pw]}
 L.es=0;L.ei=-1;L.pw=-1;L.svS=-1;L.chS=-1;L.jAt=-1e9;
-// spike charge: press «ضرب» in the air, hold, release to hit; full in 0.42 s (a jump lasts about 0.65 s)
-const CHT=420;
+// spike charge: press «ضرب» in the air, hold, release to hit; full in 0.2 s (a jump lasts about 0.65 s)
+const CHT=200;
 function chargeVal(){return L.chS<0?-1:Math.min(1,(performance.now()-L.chS)/CHT)}
 function airNow(){const V=mode==='client'?cview:sim,me=V&&V.players[myIdx];return!!me&&(me.air||performance.now()-L.jAt<650)}
 function releaseHit(){if(L.chS<0)return;L.pw=Math.round(chargeVal()*100);L.chS=-1;L.hs++}
@@ -1256,10 +1256,15 @@ function drawUI(V,demo){const c=ui;c.setTransform(dprU,0,0,dprU,0,0);c.clearRect
  c.textAlign='center';c.textBaseline='middle';
  const svNow=!!(me&&V.phase==='serve'&&V.server===myIdx);if(!svNow)L.svS=-1;else if(L.svS<0)L.svS=performance.now();
  if(L.chS>=0&&(!me||!airNow()))L.chS=-1;
- if(L.chS>=0){const v=chargeVal(),W=Math.min(300,cw*.42),H=16,x0=cw/2-W/2,y1=(L.touchUI?chh*.3+40:chh-70)+24,zs=[[0,.25,'#5b9bff'],[.25,.95,'#ff9a3c'],[.95,1,'#ffd23f']];
-  c.fillStyle='rgba(20,10,40,.7)';c.fillRect(x0-4,y1-4,W+8,H+8);c.globalAlpha=.3;zs.forEach(z=>{c.fillStyle=z[2];c.fillRect(x0+z[0]*W,y1,(z[1]-z[0])*W,H)});c.globalAlpha=1;
-  c.fillStyle=v<.25?zs[0][2]:v<.95?zs[1][2]:zs[2][2];c.fillRect(x0,y1,v*W,H);c.fillStyle='#fff';c.fillRect(x0+.95*W-1,y1-3,2,H+6);
-  c.font='800 13px Tajawal, sans-serif';c.lineWidth=4;c.strokeStyle='rgba(20,10,30,.8)';const lb=v<.25?'خفيفة فوق البلوك':v<.95?'قوة '+Math.round(v*100)+'%':'قوة كاملة! 💯';c.strokeText(lb,cw/2,y1+H+14);c.fillStyle='#fff';c.fillText(lb,cw/2,y1+H+14)}
+ // spike charge: a small 3/4 ring above my own player's head, drawn only on my screen
+ if(L.chS>=0&&me){const v=chargeVal(),m=models[myIdx],P=drawUI.p||(drawUI.p=new T3.Vector3());
+  if(m)P.set(m.root.position.x,m.root.position.y+2.75,m.root.position.z);else P.set(me.x,(me.y||0)+2.75,me.z);P.project(camera);
+  if(P.z<1){const x=(P.x*.5+.5)*cw,y=(.5-P.y*.5)*chh,R=17,a0=Math.PI*.75,A=Math.PI*1.5,zs=[[0,.25,'#5b9bff'],[.25,.95,'#ff9a3c'],[.95,1,'#ffd23f']],tk=a0+A*.95;
+   c.lineCap='butt';c.lineWidth=9;c.strokeStyle='rgba(20,10,40,.75)';c.beginPath();c.arc(x,y,R,a0-.08,a0+A+.08);c.stroke();
+   c.lineWidth=5;c.globalAlpha=.3;zs.forEach(z=>{c.strokeStyle=z[2];c.beginPath();c.arc(x,y,R,a0+A*z[0],a0+A*z[1]);c.stroke()});c.globalAlpha=1;
+   if(v>0){c.strokeStyle=v<.25?zs[0][2]:v<.95?zs[1][2]:zs[2][2];c.beginPath();c.arc(x,y,R,a0,a0+A*v);c.stroke()}
+   c.lineWidth=2;c.strokeStyle='#fff';c.beginPath();c.moveTo(x+Math.cos(tk)*(R-5),y+Math.sin(tk)*(R-5));c.lineTo(x+Math.cos(tk)*(R+5),y+Math.sin(tk)*(R+5));c.stroke();
+   c.font='800 11px Tajawal, sans-serif';c.lineWidth=3;c.strokeStyle='rgba(20,10,30,.85)';const lb=v>=.95?'💯':Math.round(v*100)+'';c.strokeText(lb,x,y+1);c.fillStyle='#fff';c.fillText(lb,x,y+1)}}
  if(svNow&&!me.rocket){const v=meterVal(),W=Math.min(300,cw*.42),H=16,x0=cw/2-W/2,y1=(L.touchUI?chh*.3+40:chh-70)+24;
   c.fillStyle='rgba(20,10,40,.7)';c.fillRect(x0-4,y1-4,W+8,H+8);const zs=[[0,.38,'#5b9bff'],[.38,.68,'#ffd23f'],[.68,.9,'#3ddc6e'],[.9,1,'#ff4d5e']];
   zs.forEach(z=>{c.fillStyle=z[2];c.fillRect(x0+z[0]*W,y1,(z[1]-z[0])*W,H)});c.fillStyle='#fff';c.fillRect(x0+v*W-3,y1-6,6,H+12);c.strokeStyle='#1d1230';c.lineWidth=2;c.strokeRect(x0+v*W-3,y1-6,6,H+12);
