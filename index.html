@@ -574,6 +574,14 @@ function botThink(s,p,i,dt){const inp=p.inp,b=s.ball,c=CH[p.ch],d=dirOf(p.team),
  // after a won point, bots jog over to a teammate for a high five
  if(s.phase==='point'&&p.cel>1&&!p.emp){const ms=teamOf(s,p.team).filter(q=>q!==p);if(ms.length){const m=ms.reduce((a,q)=>Math.hypot(q.x-p.x,q.z-p.z)<Math.hypot(a.x-p.x,a.z-p.z)?q:a),l=Math.hypot(m.x-p.x,m.z-p.z)||1;if(l<6){goTo(m.x+(p.x-m.x)/l*.95,m.z+(p.z-m.z)/l*.95,.7);return}}}
  if(s.phase!=='play'){const h=homePos(s,p);goTo(h[0],h[1],.5);return}
+ // block: once per attack of the other team, the bot whose spot is nearest the net may step up and jump with their hitter
+ if(s.lastTeam===1-p.team&&s.touches>=1&&!s.serveLive&&sideOf(b.x)!==p.team&&!p.emp){
+  if(ai.bk==null){const tm=teamOf(s,p.team);ai.bk=tm.length>1&&tm.reduce((a,q)=>Math.abs(homePos(s,q)[0])<Math.abs(homePos(s,a)[0])?q:a)===p&&rnd()<[.3,.55,.8][df];ai.bkT=-1}
+  if(ai.bk){const h=s.players.find(q=>q.team!==p.team&&q.air&&Math.abs(q.x)<3.2&&Math.hypot(q.x-b.x,q.z-b.z)<2.2);
+   goTo(-d*.5,clamp(h?h.z:b.z,-HW+.5,HW-.5));
+   if(h&&!p.air&&Math.abs(p.x)<1.6){if(ai.bkT<0)ai.bkT=[.2,.12,.07][df]+rnd()*.08;ai.bkT-=dt;if(ai.bkT<=0){inp.jump=true;ai.bkT=1e9}}
+   return}}
+ else ai.bk=null;
  if(ai.t<=0){ai.t=[.16+rnd()*.14,.05+rnd()*.07,.03+rnd()*.03][df];
   const pr=predict(b,1.1),mine=sideOf(pr.x)===p.team&&Math.abs(pr.z)<8.5;ai.pr=pr;let resp=null;
   const own=s.lastTeam===p.team&&s.touches>=1;
@@ -1227,8 +1235,8 @@ function localArr(V){let jx=0,jy=0;if(L.stick){jx=L.stick.vx;jy=L.stick.vy}if(L.
  const B=camBasis();let mx=B.fx*jy+B.rx*jx,mz=B.fz*jy+B.rz*jx;const m=Math.hypot(mx,mz);if(m>1){mx/=m;mz/=m}L.mx=mx;L.mz=mz;
  return[Math.round(mx*100),Math.round(mz*100),L.js,L.ds,0,0,0,L.ps,L.ss,0,L.hs,L.es,L.ei,L.pw]}
 L.es=0;L.ei=-1;L.pw=-1;L.svS=-1;L.chS=-1;L.jAt=-1e9;
-// spike charge: press «ضرب» in the air, hold, release to hit; full in 0.2 s (a jump lasts about 0.65 s)
-const CHT=200;
+// spike charge: press «ضرب» in the air, hold, release to hit; full in 0.4 s (a jump lasts about 0.65 s)
+const CHT=400;
 function chargeVal(){return L.chS<0?-1:Math.min(1,(performance.now()-L.chS)/CHT)}
 function airNow(){const V=mode==='client'?cview:sim,me=V&&V.players[myIdx];return!!me&&(me.air||performance.now()-L.jAt<650)}
 function releaseHit(){if(L.chS<0)return;L.pw=Math.round(chargeVal()*100);L.chS=-1;L.hs++}
